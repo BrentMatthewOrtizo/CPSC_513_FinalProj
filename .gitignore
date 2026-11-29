@@ -1,0 +1,81 @@
+# C++ and CMake Build Artifacts
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.dSYM/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+
+# Generated Datasets and Indexes
+data/raw/*
+data/processed/*
+data/synthetic/*
+data/indexes/*
+data/results/*
+
+# Preserve directory placeholders
+!.gitkeep
+
+# Machine Learning Models and Caches
+.cache/
+models/
+*.pt
+*.pth
+*.onnx
+
+# ==========================================
+# IDE and Editor Configurations
+# ==========================================
+.idea/
+.vscode/
+.vs/
+*.iml
+*.swp
+*.swo
+
+# Operating System Files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# Environment Variables and Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==========================================
+# Logs and Temporary Files
+# ==========================================
+*.log
+*.tmp
+*.bak
+*.orig
