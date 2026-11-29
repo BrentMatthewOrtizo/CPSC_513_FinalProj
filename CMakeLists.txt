@@ -11,6 +11,50 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# External dependencies
+include(FetchContent)
+
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+
+# JSON serialization
+FetchContent_Declare(
+    nlohmann_json
+    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+)
+
+FetchContent_MakeAvailable(nlohmann_json)
+
+# Approximate nearest-neighbor indexing
+set(HNSWLIB_EXAMPLES OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    hnswlib
+    GIT_REPOSITORY https://github.com/nmslib/hnswlib.git
+    GIT_TAG v0.8.0
+    GIT_SHALLOW TRUE
+)
+
+FetchContent_MakeAvailable(hnswlib)
+
+# Unit and integration testing
+include(CTest)
+
+if(BUILD_TESTING)
+    FetchContent_Declare(
+        Catch2
+        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+        GIT_TAG v3.8.1
+        GIT_SHALLOW TRUE
+    )
+
+    FetchContent_MakeAvailable(Catch2)
+
+    list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
+    include(Catch)
+endif()
+
 # Database executable
 add_executable(pokedb
     src/main.cpp
@@ -19,6 +63,12 @@ add_executable(pokedb
 # Header directory
 target_include_directories(pokedb PRIVATE
     ${PROJECT_SOURCE_DIR}/headers
+)
+
+# Link external dependencies
+target_link_libraries(pokedb PRIVATE
+    nlohmann_json::nlohmann_json
+    hnswlib::hnswlib
 )
 
 # Compiler warnings
