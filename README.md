@@ -38,7 +38,7 @@ The project investigates the performance, accuracy, and scalability of tradition
 | Technology | Purpose |
 |---|---|
 | C++20 | Core database engine |
-| Python | Data preprocessing and experimental analysis |
+| Python 3.12 | Data preprocessing and experimental analysis |
 | CMake | Build system |
 | PokéAPI | Pokémon data acquisition |
 | PyTorch and Torchvision | Image embedding generation |
@@ -81,11 +81,74 @@ LIMIT 5
 - [Query Language](docs/query_language.md)
 - [Experimental Methodology](docs/experimental_methodology.md)
 
+## Python Setup
+
+From the repository root, create the project virtual environment with Python 3.12 if it does not already exist.
+
+```sh
+python3.12 -m venv .venv
+```
+
+On macOS ARM64, install the pinned wheels from PyPI.
+
+```sh
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+```
+
+On Linux, install the CPU builds of PyTorch and Torchvision first. The constraints file supplies the same version pins used for the rest of the environment.
+
+```sh
+.venv/bin/python -m pip install --only-binary=:all: \
+    --index-url https://download.pytorch.org/whl/cpu -c requirements.txt torch torchvision
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+```
+
+Verify the installed dependency metadata and run the smoke tests.
+
+```sh
+.venv/bin/python -m pip check
+.venv/bin/python -m pytest -q
+```
+
+The tests use generated inputs to exercise ResNet-18, MFCC extraction, and PNG rendering. They run without a display, model downloads, or a dataset.
+
+## C++ Build
+
+From the repository root, use CMake 3.20 or newer, a C++20 compiler, and Make. The first configure downloads the pinned C++ dependencies from GitHub.
+
+```sh
+cmake --preset debug
+cmake --build --preset debug --parallel 4
+./build-debug/pokedb
+```
+
+The current executable is a startup smoke check and exits with status `0`. For an application-only Release build, use the `release` preset.
+
+```sh
+cmake --preset release
+cmake --build --preset release --parallel 4
+./build-release/pokedb
+```
+
+## C++ Tests
+
+After building the `debug` preset, run CTest from the repository root.
+
+```sh
+ctest --preset debug
+```
+
+CTest discovers the Catch2 cases for JSON round-tripping and HNSW nearest-neighbor lookup. The Debug test preset fails if it discovers zero tests.
+
+## Continuous Integration
+
+The [Environment checks workflow](.github/workflows/environment.yml) runs one Ubuntu 24.04 job for pull requests targeting `main` and pushes to `main`. It builds the Debug preset, runs the executable and CTest, installs the Linux CPU wheels, and runs `pip check` and pytest. The smoke tests use generated inputs.
+
 ## Project Status
 
 Currently under development. System architecture and experimental planning have been completed.
 
-Installation, build, and usage instructions will be provided as implementation progresses.
+Python and C++ environment smoke tests are available. Engine and query features are planned.
 
 ## Acknowledgments
 

@@ -106,7 +106,7 @@ Measurements exclude terminal output, dataset acquisition, and embedding generat
 
 ## 8. Correctness Testing
 
-Correctness testing uses Catch2 and CTest.
+Correctness testing uses Catch2 and CTest. The environment smoke tests cover JSON round-tripping and nearest-neighbor lookup in a tiny deterministic HNSW index. The component validation below is planned as each component is implemented.
 
 | Component | Validation |
 |---|---|

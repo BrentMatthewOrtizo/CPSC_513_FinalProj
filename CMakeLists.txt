@@ -53,6 +53,16 @@ if(BUILD_TESTING)
 
     list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
     include(Catch)
+
+    add_executable(pokedb_tests tests/test_cpp_environment.cpp)
+
+    target_link_libraries(pokedb_tests PRIVATE
+        Catch2::Catch2WithMain
+        nlohmann_json::nlohmann_json
+        hnswlib::hnswlib
+    )
+
+    catch_discover_tests(pokedb_tests)
 endif()
 
 # Database executable
