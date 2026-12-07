@@ -23,6 +23,9 @@ struct MetadataPredicate {
     MetadataValue value{};
 };
 
+// Validate a predicate with the same rules used by catalog search.
+void validate_metadata_predicate(const MetadataPredicate& predicate);
+
 struct CatalogStatistics {
     std::size_t pokemon{};
     std::size_t images{};

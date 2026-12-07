@@ -295,11 +295,34 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 
 - Index selection and predicate execution are part of the query planner and engine milestones. Exact and approximate vector retrieval come next in 8.8.
 
+### 2026-12-06 — Vector Retrieval and Query Parser
+
+- **Milestones:** 8.8 and 8.9
+- **Branch:** `feature/vector-search-and-parser`
+- **Base:** `a46149b` on `origin/main` includes the 8.6–8.7 merge (PR #6)
+- **Status:** Verified locally. Awaiting author review.
+
+**Changes**
+
+- Implemented exact cosine top-k retrieval with a bounded heap and optional candidate IDs. Added separate HNSW graphs for image and audio search, with cosine rescoring of ANN candidates.
+- Implemented a handwritten parser and typed command representation. Predicate semantic validation shares the catalog’s field rules. Added the planner and executor handoff covering limits, strategies, references, exceptions, and index lifetime.
+
+**Verification**
+
+- `./build-debug/pokedb_tests '[vector],[parser]'` passed the initial 8 focused cases, including a full-sort reference comparison and a deterministic HNSW fixture with a Recall@10 threshold of 0.95.
+- `cmake --build --preset debug --parallel 4` succeeded, `./build-debug/pokedb` exited with status 0, and `./build-debug/pokedb_validate_dataset data` validated 151 image and 151 audio vectors.
+- A local smoke probe on the existing Generation I dataset found 120/120 exact top-10 hits across 12 indexed image queries and 120/120 across 12 audio queries, with self-matches excluded. The full benchmark suite is deferred to 8.14.
+- `ctest --preset debug` passed 28 cases, including a catalog-filtered retrieval test from a parsed query. `.venv/bin/python -m pytest -q` passed 10 cases. `pip check` and `git diff --check` passed.
+
+**Remaining Work**
+
+- Query planning, execution, media-reference resolution, and hybrid strategy selection are later milestones. Hosted CI awaits the pull request.
+
 ## 3. Current Checkpoint
 
-**Current milestones:** 8.6 and 8.7 — Traditional indexing and embedding generation
+**Current milestones:** 8.8 and 8.9 — Vector retrieval and query parser
 
-**Next task:** Review and integrate this batch, then begin 8.8 — Vector retrieval after authorization.
+**Next task:** Review and integrate this batch, then hand off to 8.10 — Query planner.
 
 ## 4. Development Entry Template
 

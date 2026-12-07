@@ -198,3 +198,11 @@ USING INDEX
 - Similarity results are ordered by descending similarity, with ascending object ID as the tie-breaker.
 - Invalid queries produce descriptive error messages.
 - Approximate retrieval results are explicitly identified.
+
+## 10. Planner and Executor Handoff
+
+`QueryParser::parse(std::string_view)` returns the `Query` variant in `Query.h`. Match on its command type with `std::visit` or `std::get_if`. A `FindQuery` contains an optional modality, a vector of catalog predicates combined with AND, an optional similarity reference (object ID or preserved path string), an effective optional limit, and an execution strategy. `FIND OBJECT` has no modality filter. A similarity query without a limit gets 10. A metadata query without a limit remains unbounded, and a limit of zero requests zero results. The default strategy is `Auto`. The parser validates predicate types through the catalog’s rules. `QueryParseError::offset()` reports a zero-based byte offset. The planner and executor resolve reference paths and decide whether the requested strategy is compatible with the query.
+
+Construct `VectorIndex(dataset, modality)` once per image or audio space. The index copies live vectors, excludes tombstones present at construction, and normalizes finite, nonzero input vectors. Pass a vector of the index’s dimension, a result limit, and an optional self-match object ID to `search_exact` or `search_ann`. Both return `Neighbor{object_id, similarity}` sorted by descending cosine score and ascending object ID on ties. Exact search optionally accepts a span of candidate IDs from the catalog or traditional index. An omitted span searches the full modality. An empty span returns no matches, and duplicate or absent candidate IDs are ignored.
+
+Call `build_ann(settings)` before ANN search. It builds the HNSW graph separately from exact search setup so the benchmark can measure construction time. ANN scores its selected candidates with the same cosine calculation as exact search. The executor identifies ANN results and applies residual predicates for vector-first queries. If a record is deleted after index construction, validate returned IDs against the current catalog or rebuild the index. Invalid vector input throws `std::invalid_argument`. Calling ANN before building the graph throws `std::logic_error`.

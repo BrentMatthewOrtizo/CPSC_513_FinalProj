@@ -160,6 +160,10 @@ Create one `pokedb::BPlusTree` per unsigned numeric attribute you want to index,
 
 The query engine can use these IDs to fetch catalog records, apply remaining predicates, and exclude logically deleted objects. Rebuild the in-memory indexes from the catalog at startup.
 
+## Query and Vector Interfaces
+
+`QueryParser::parse(text)` produces a typed command for the planner or throws `QueryParseError` with a byte offset. `VectorIndex` builds a single image or audio search space from a loaded dataset. It supports exact retrieval over the whole space or a candidate list and HNSW after `build_ann()`. Both methods return ranked object IDs and cosine scores. The [planner and executor handoff](docs/query_language.md#10-planner-and-executor-handoff) describes defaults, error handling, and index lifetime.
+
 ## C++ Tests
 
 After building the `debug` preset, run CTest from the repository root.
@@ -168,7 +172,7 @@ After building the `debug` preset, run CTest from the repository root.
 ctest --preset debug
 ```
 
-CTest discovers the Catch2 cases for JSON round-tripping and HNSW nearest-neighbor lookup. The Debug test preset fails if it discovers zero tests.
+CTest discovers the Catch2 cases for storage, indexing, vector retrieval, and parsing. The Debug test preset fails if it discovers zero tests.
 
 ## Continuous Integration
 
@@ -178,7 +182,7 @@ The [Environment checks workflow](.github/workflows/environment.yml) runs one Ub
 
 Currently under development. System architecture and experimental planning have been completed.
 
-The repository includes Generation I acquisition and embeddings, processed storage, a metadata catalog, a B+ tree, and Python and C++ tests. The query engine and interactive CLI are planned.
+The repository includes Generation I acquisition and embeddings, processed storage, a metadata catalog, a B+ tree, vector search, a query parser, and Python and C++ tests. The query planner, execution engine, and interactive CLI are planned.
 
 ## Acknowledgments
 
