@@ -112,6 +112,17 @@ Verify the installed dependency metadata and run the smoke tests.
 
 The tests use generated inputs to exercise ResNet-18, MFCC extraction, and PNG rendering. They run without a display, model downloads, or a dataset.
 
+## Generation I Dataset
+
+From the repository root, run the acquisition script using the project virtual environment.
+
+```sh
+.venv/bin/python scripts/download_dataset.py
+.venv/bin/python scripts/download_dataset.py --validate-only
+```
+
+The script acquires IDs 1–151 from PokéAPI, with one official artwork image and one latest cry per Pokémon. It saves an ignored snapshot under `data/raw/` and reports record counts and media bytes. Reruns reuse validated per-Pokémon checkpoints. The offline validator checks IDs, media metadata, and SHA-256 checksums. Use `--data-dir` to select a separate dataset root.
+
 ## C++ Build
 
 From the repository root, use CMake 3.20 or newer, a C++20 compiler, and Make. The first configure downloads the pinned C++ dependencies from GitHub.

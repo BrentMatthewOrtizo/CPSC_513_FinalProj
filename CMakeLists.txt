@@ -54,7 +54,11 @@ if(BUILD_TESTING)
     list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
     include(Catch)
 
-    add_executable(pokedb_tests tests/test_cpp_environment.cpp)
+    add_executable(pokedb_tests
+        tests/test_cpp_environment.cpp
+        tests/test_data_model.cpp
+    )
+    target_include_directories(pokedb_tests PRIVATE ${PROJECT_SOURCE_DIR}/headers)
 
     target_link_libraries(pokedb_tests PRIVATE
         Catch2::Catch2WithMain
