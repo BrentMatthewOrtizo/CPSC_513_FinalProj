@@ -1,0 +1,44 @@
+name: Environment checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: C++ and Python smoke tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Build and test C++
+        run: |
+          cmake --preset debug
+          cmake --build --preset debug --parallel 4
+          ./build-debug/pokedb
+          ctest --preset debug
+
+      - name: Install Python dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --only-binary=:all: \
+            --index-url https://download.pytorch.org/whl/cpu -c requirements.txt torch torchvision
+          .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+
+      - name: Verify Python dependencies and run tests
+        run: |
+          .venv/bin/python -m pip check
+          .venv/bin/python -B -m pytest -q -p no:cacheprovider

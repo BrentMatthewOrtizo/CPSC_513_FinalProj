@@ -48,7 +48,7 @@ Implementation must follow the approved technical documentation and development 
 
 | Step | Milestone | Suggested Branch | Status |
 |---|---|---|---|
-| 8.1 | Development environment | chore/development-environment | In Progress |
+| 8.1 | Development environment | chore/development-environment | Implemented |
 | 8.2 | Dataset acquisition | feature/dataset-acquisition | Pending |
 | 8.3 | Core data structures | feature/core-data-model | Pending |
 | 8.4 | Storage layer | feature/storage-manager | Pending |
@@ -74,14 +74,14 @@ Independent milestones may be developed concurrently when their dependencies and
 |---|---|---|
 | 8.1.1 | Verify installed development tools | Verified |
 | 8.1.2 | Configure CMake and C++20 | Verified |
-| 8.1.3 | Configure C++ dependencies | Implemented |
+| 8.1.3 | Configure C++ dependencies | Verified |
 | 8.1.4 | Configure Python virtual environment | Verified on Brent's machine |
-| 8.1.5 | Configure and verify Python dependencies | Pending |
-| 8.1.6 | Test C++ compilation and execution | Pending |
-| 8.1.7 | Verify Catch2 and CTest integration | Pending |
-| 8.1.8 | Finalize environment configuration and CI | Pending |
+| 8.1.5 | Configure and verify Python dependencies | Verified on macOS ARM64 and Linux ARM64/x86-64 |
+| 8.1.6 | Test C++ compilation and execution | Verified on macOS ARM64 and Linux x86-64 |
+| 8.1.7 | Verify Catch2 and CTest integration | Verified on macOS ARM64 and Linux x86-64 |
+| 8.1.8 | Finalize environment configuration and CI | Implemented |
 
-C++ dependencies have been successfully configured but require compilation and functional verification.
+Both CMake build presets and the Debug test preset are verified on ARM64 macOS. The CI shell steps passed in a local Ubuntu 24.04 x86-64 container. The first GitHub-hosted run is pending.
 
 Each contributor must establish their own local development environment.
 
@@ -123,7 +123,9 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 **Current milestone:** 8.1 — Development Environment
 
-**Next task:** 8.1.5 — Configure and verify Python dependencies.
+**Next task:** Review 8.1, verify the first hosted CI run through the authorized pull request workflow, and integrate the milestone after approval.
+
+**Next implementation milestone:** 8.2 — Dataset acquisition, after 8.1 integration.
 
 Complete environment verification before beginning dependent database implementation work.
 

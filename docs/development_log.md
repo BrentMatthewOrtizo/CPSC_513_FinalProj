@@ -138,11 +138,97 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 - Establish continuous integration.
 - Enable required CI checks after successful workflow execution.
 
+### 2026-12-06 — Python Dependency Verification
+
+- **Milestone:** 8.1.5
+- **Branch:** `chore/development-environment`
+- **Status:** Verified on ARM64 macOS and Linux. Awaiting author review.
+
+**Changes**
+
+- Pinned PyTorch 2.15.0, Torchvision 0.29.2, Librosa 1.0.1, Matplotlib 3.11.2, and pytest 9.2.0 in `requirements.txt`. Transitive versions are resolved for each platform.
+- Added three offline pytest smoke cases covering ResNet-18 feature extraction, MFCC extraction from a synthetic tone, and headless PNG rendering.
+- Documented installation with PyPI wheels on macOS and CPU wheels for PyTorch and Torchvision on Linux.
+
+**Verification**
+
+- macOS 26.7.3 ARM64 and Python 3.12.16. The project virtual environment installed all pinned packages from wheels, `pip check` passed, and `python -B -m pytest -q -p no:cacheprovider` passed all three cases. The initial pytest run could not write the Numba cache under the session sandbox. The rerun used a writable temporary directory through `NUMBA_CACHE_DIR` and `MPLCONFIGDIR`.
+- Debian Bookworm ARM64 and Python 3.12.16 in the `python:3.12-slim-bookworm` container. The two-step Linux install selected the `+cpu` wheels, `pip check` passed, and the same pytest invocation passed all three cases.
+
+**Remaining Work**
+
+- The emulated Linux x86-64 run lost its connection to Docker during wheel installation. Linux x86-64 runtime verification remains pending.
+- Each contributor still needs to verify their own environment.
+
+### 2026-12-06 — C++ Compilation and Execution
+
+- **Milestone:** 8.1.6
+- **Branch:** `chore/development-environment`
+- **Status:** Verified on ARM64 macOS. Awaiting author review.
+
+**Change**
+
+- Replaced the invalid entry-point signature with `int main()`. The executable currently uses no command-line arguments.
+
+**Verification**
+
+- On macOS ARM64 with Apple Clang 17.0.0 and CMake 4.0.1, the syntax-only compiler check reproduced the entry-point error before the fix and passed afterward.
+- `cmake -S . -B build-8.1.6 -DCMAKE_BUILD_TYPE=Debug` configured a fresh directory with C++20 and the approved FetchContent pins.
+- `cmake --build build-8.1.6 --parallel 4` compiled and linked `pokedb` and built both Catch2 libraries.
+- `./build-8.1.6/pokedb` exited with status `0`.
+
+**Remaining Work**
+
+- Project Catch2 test registration, dependency behavior checks, and CTest execution are part of 8.1.7. Linux C++ verification remains pending.
+
+### 2026-12-06 — Catch2 and CTest Integration
+
+- **Milestone:** 8.1.7
+- **Branch:** `chore/development-environment`
+- **Status:** Verified on ARM64 macOS. Awaiting author review.
+
+**Changes**
+
+- Added `pokedb_tests` under `BUILD_TESTING`, linked to the approved Catch2, nlohmann/json, and hnswlib targets.
+- Registered two tests through `catch_discover_tests`. The fixtures check JSON round-tripping and deterministic HNSW retrieval using three normalized vectors.
+
+**Verification**
+
+- `cmake -S . -B build-8.1.7 -DCMAKE_BUILD_TYPE=Debug` and `cmake --build build-8.1.7 --parallel 4` succeeded on ARM64 macOS with Apple Clang 17.0.0 and CMake 4.0.1.
+- `ctest --test-dir build-8.1.7 --output-on-failure --no-tests=error` discovered and passed both tests. `./build-8.1.7/pokedb` exited with status `0`.
+- A fresh Debug build configured with `-DBUILD_TESTING=OFF` built and ran `pokedb` successfully. Catch2 sources and the test executable were absent from that build.
+
+**Remaining Work**
+
+- Linux C++ verification and continuous integration remain pending.
+
+### 2026-12-06 — Shared CMake Presets and Continuous Integration
+
+- **Milestone:** 8.1.8
+- **Branch:** `chore/development-environment`
+- **Status:** Implemented and locally verified. First GitHub-hosted run pending.
+
+**Changes**
+
+- Added Debug build and test presets and an application-only Release preset. The presets use Unix Makefiles and the CMake 3.20 preset format.
+- Added one Ubuntu 24.04 GitHub Actions job for pull requests targeting `main` and pushes to `main`. It uses CPU-only PyTorch wheels and pins both GitHub-provided actions to release commits.
+- Set pytest's default discovery path to `tests/`. The combined run initially collected hnswlib's bundled Python tests from the ignored CMake build directories. The project suite passed after the discovery fix.
+
+**Verification**
+
+- ARM64 macOS with Apple Clang 17.0.0 and CMake 4.0.1. Both `cmake --preset` configurations built via `cmake --build --preset` and both application binaries exited with status `0`. `ctest --preset debug` passed 2 tests. `pip check` and `pytest -q` passed, with 3 Python tests and a writable temporary Numba cache.
+- Ubuntu 24.04 x86-64 in a disposable local container with GCC 13.3.0, CMake 3.28.3, and Python 3.12.3. The workflow's shell steps built and ran the Debug application, passed 2 CTest cases, installed the pinned CPU wheels, passed `pip check`, and passed 3 pytest cases.
+- `actionlint` 1.7.12 passed on the workflow file.
+
+**Remaining Work**
+
+- Review the branch, obtain authorization for the Git and pull request steps, and verify the first hosted CI result before integration. Each contributor still needs to verify their local environment.
+
 ## 3. Current Checkpoint
 
 **Current milestone:** 8.1 — Development Environment
 
-**Next task:** 8.1.5 — Configure and verify Python dependencies.
+**Next task:** Review 8.1, verify its hosted CI run, and integrate it through an authorized pull request.
 
 No database implementation or performance benchmark results have been verified at this checkpoint.
 
