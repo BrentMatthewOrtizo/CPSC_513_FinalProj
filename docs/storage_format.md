@@ -32,6 +32,12 @@ data/
 └── results/
 ```
 
+### Raw acquisition snapshot
+
+The acquisition script writes intermediate `raw/pokemon.json`, `raw/catalog.json`, and `raw/acquisition.json` alongside the downloaded payloads. The raw catalog uses object IDs `2 * pokemon_id - 1` for images and `2 * pokemon_id` for audio. It stores dataset-relative paths, source URLs, local acquisition timestamps in Unix seconds, decoded media properties, and SHA-256 checksums. File extensions follow the decoded format. Pikachu’s latest cry is MP3 even though the source URL ends in `.ogg`.
+
+The raw catalog has no embedding references. The later storage and embedding milestones populate the processed catalog and manifest described below.
+
 ## 2. Pokémon Metadata
 
 Stored in `pokemon.json`.
@@ -95,7 +101,7 @@ Each media object has a unique object ID and references an existing Pokémon thr
 | channels | uint8 |
 | format | string |
 
-Each media record contains metadata corresponding to its modality.
+Each media record contains metadata corresponding to its modality. The C++ model stores either `ImageMetadata` or `AudioMetadata` in a variant and derives the modality from that variant. The processed JSON representation retains its documented `media_type` field.
 
 ## 4. Vector Storage
 

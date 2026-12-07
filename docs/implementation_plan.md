@@ -48,9 +48,9 @@ Implementation must follow the approved technical documentation and development 
 
 | Step | Milestone | Suggested Branch | Status |
 |---|---|---|---|
-| 8.1 | Development environment | chore/development-environment | Implemented |
-| 8.2 | Dataset acquisition | feature/dataset-acquisition | Pending |
-| 8.3 | Core data structures | feature/core-data-model | Pending |
+| 8.1 | Development environment | chore/development-environment | Integrated |
+| 8.2 | Dataset acquisition | feature/dataset-foundation | Verified |
+| 8.3 | Core data structures | feature/dataset-foundation | Verified |
 | 8.4 | Storage layer | feature/storage-manager | Pending |
 | 8.5 | Metadata catalog | feature/metadata-catalog | Pending |
 | 8.6 | Traditional indexing | feature/bplus-tree | Pending |
@@ -81,7 +81,7 @@ Independent milestones may be developed concurrently when their dependencies and
 | 8.1.7 | Verify Catch2 and CTest integration | Verified on macOS ARM64 and Linux x86-64 |
 | 8.1.8 | Finalize environment configuration and CI | Implemented |
 
-Both CMake build presets and the Debug test preset are verified on ARM64 macOS. The CI shell steps passed in a local Ubuntu 24.04 x86-64 container. The first GitHub-hosted run is pending.
+Both CMake build presets and the Debug test preset are verified on ARM64 macOS. The CI shell steps passed in a local Ubuntu 24.04 x86-64 container. The development environment was merged in PR #3.
 
 Each contributor must establish their own local development environment.
 
@@ -121,12 +121,10 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 ## 8. Current Development Checkpoint
 
-**Current milestone:** 8.1 — Development Environment
+**Current milestones:** 8.2 and 8.3 — Dataset acquisition and core data structures
 
-**Next task:** Review 8.1, verify the first hosted CI run through the authorized pull request workflow, and integrate the milestone after approval.
+**Next task:** Review and integrate the dataset foundation batch through the authorized pull request workflow.
 
-**Next implementation milestone:** 8.2 — Dataset acquisition, after 8.1 integration.
-
-Complete environment verification before beginning dependent database implementation work.
+**Next implementation milestone:** 8.4 — Storage layer, after 8.2 and 8.3 integration.
 
 Update this document whenever milestone progress, dependencies, or acceptance criteria change.

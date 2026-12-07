@@ -224,13 +224,36 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 
 - Review the branch, obtain authorization for the Git and pull request steps, and verify the first hosted CI result before integration. Each contributor still needs to verify their local environment.
 
+### 2026-12-06 — Dataset Acquisition and Core Data Structures
+
+- **Milestones:** 8.2 and 8.3
+- **Branch:** `feature/dataset-foundation`
+- **Base:** `c7a982c` on `origin/main`, which contains the 8.1 merge (PR #3)
+- **Status:** Verified locally. Awaiting author review.
+
+**Changes**
+
+- Added resumable Generation I acquisition and offline validation. The ignored raw snapshot contains normalized Pokémon metadata, media records, source URLs, decoded properties, and SHA-256 checksums.
+- Preserved upstream media bytes. The first live run exposed a mislabeled Pikachu cry, which is stored as MP3 based on its actual container. Added an offline regression case.
+- Added typed C++ Pokémon and media records with an optional secondary type, a derived 32-bit stat total, and a variant for modality-specific metadata.
+
+**Verification**
+
+- `.venv/bin/python -m pytest -q tests/test_dataset_acquisition.py` passed 4 fixture tests.
+- `.venv/bin/python scripts/download_dataset.py` and the same command with `--validate-only` both reported 151 Pokémon records, 151 images, and 151 cries totaling 23,984,209 media bytes. The snapshot contains 151 PNGs, 150 Ogg files, and one MP3.
+- `cmake --build --preset debug --parallel 4` succeeded, `./build-debug/pokedb` exited with status 0, and `ctest --preset debug` passed all 5 cases.
+- `.venv/bin/python -m pytest -q` passed all 7 cases and `.venv/bin/python -m pip check` reported no broken requirements.
+
+**Remaining Work**
+
+- Torchvision 0.29.2 emits a PNG codec deprecation warning. Current decoding and tests passed with the approved dependency pins.
+- The processed catalog, manifest, and embedding references are deferred to the corresponding storage and embedding milestones.
+
 ## 3. Current Checkpoint
 
-**Current milestone:** 8.1 — Development Environment
+**Current milestones:** 8.2 and 8.3 — Dataset acquisition and core data structures
 
-**Next task:** Review 8.1, verify its hosted CI run, and integrate it through an authorized pull request.
-
-No database implementation or performance benchmark results have been verified at this checkpoint.
+**Next task:** Review and integrate the dataset foundation batch, then begin 8.4 — Storage layer after authorization.
 
 ## 4. Development Entry Template
 
