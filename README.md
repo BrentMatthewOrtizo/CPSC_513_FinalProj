@@ -143,6 +143,23 @@ cmake --build --preset release --parallel 4
 ./build-release/pokedb
 ```
 
+## Generate Embeddings
+
+After acquiring the raw Generation I snapshot and building the Debug preset, run:
+
+```sh
+.venv/bin/python scripts/generate_embeddings.py --cache-dir data/raw/.acquisition/torch-hub
+./build-debug/pokedb_validate_dataset data
+```
+
+The first run may download the official pretrained ResNet-18 checkpoint. Subsequent runs can reuse the cache. The generator writes a new `data/processed/` snapshot and preserves existing output. Give `--data-dir` a separate dataset root containing a raw snapshot to generate another copy.
+
+## B+ Tree Lookup
+
+Create one `pokedb::BPlusTree` per unsigned numeric attribute you want to index, such as `object_id`, `pokemon_id`, or `base_stat_total`. Populate it with `insert(attribute, object_id)` using live catalog records. `lookup(value)` returns matching object IDs. `range(lower, upper)` returns IDs ordered by attribute and then object ID. Each bound can be omitted or set to `Bound{value, inclusive}`. The default order is 32, with a constructor option for experiments.
+
+The query engine can use these IDs to fetch catalog records, apply remaining predicates, and exclude logically deleted objects. Rebuild the in-memory indexes from the catalog at startup.
+
 ## C++ Tests
 
 After building the `debug` preset, run CTest from the repository root.
@@ -161,7 +178,7 @@ The [Environment checks workflow](.github/workflows/environment.yml) runs one Ub
 
 Currently under development. System architecture and experimental planning have been completed.
 
-The repository includes Generation I acquisition, processed storage, an in-memory metadata catalog, and Python and C++ smoke tests. The CLI and query engine are planned.
+The repository includes Generation I acquisition and embeddings, processed storage, a metadata catalog, a B+ tree, and Python and C++ tests. The query engine and interactive CLI are planned.
 
 ## Acknowledgments
 
