@@ -105,7 +105,7 @@ Each media record contains metadata corresponding to its modality. The C++ model
 
 ## 4. Vector Storage
 
-Embeddings are stored as contiguous binary float32 arrays in separate files for each modality.
+Embeddings are stored as contiguous little-endian IEEE 754 float32 arrays in separate files for each modality.
 
 | Property | Image | Audio |
 |---|---|---|
@@ -115,24 +115,34 @@ Embeddings are stored as contiguous binary float32 arrays in separate files for 
 | Normalization | L2 | L2 |
 | Similarity metric | Cosine | Cosine |
 
-Media records reference their embeddings through byte offsets and dimensionality. Image and audio vectors remain in independent embedding spaces.
+Media records reference their embeddings through byte offsets and dimensionality. Each offset begins at a vector boundary in its modality file. Both files contain whole vectors only. Values must be finite and the vector norm must be within `1e-4` of one. Image and audio vectors remain in independent embedding spaces.
 
 ## 5. Dataset Manifest
 
-The manifest contains dataset-level information required for loading, validation, and reproducibility.
+The processed v1 manifest records the dataset identity, expected counts, and embedding settings.
 
-- Schema and dataset versions
-- Record counts
-- Embedding dimensions and generation configurations
-- Binary storage format
-- Real or synthetic dataset designation
+```json
+{
+  "schema_version": 1,
+  "dataset_version": "generation-i-1",
+  "dataset_kind": "real",
+  "record_counts": {"pokemon": 151, "images": 151, "audio": 151},
+  "embeddings": {
+    "format": "float32-le",
+    "image": {"dimension": 512, "generation": {"model": "ResNet-18"}},
+    "audio": {"dimension": 80, "generation": {"features": "MFCC"}}
+  }
+}
+```
+
+Counts include logically deleted records. The generation settings are JSON objects. A synthetic dataset uses `"dataset_kind": "synthetic"`. The processed Pokémon and catalog documents are JSON arrays.
 
 ## 6. Data Integrity
 
 - Object IDs are unique, stable, and never reused.
 - Media records must reference valid Pokémon records.
 - Media paths are relative to the dataset root.
-- Real media files are validated using file metadata and checksums.
+- Real media files are validated by byte size and SHA-256 using OpenSSL Crypto. A synthetic record may leave its payload path empty or refer to an absent payload. A present payload is checked in both dataset modes.
 - Embedding offsets and dimensions must be valid.
 - Invalid or nonfinite embeddings are rejected.
 - Deleted records are excluded from retrieval.
@@ -142,4 +152,4 @@ The manifest contains dataset-level information required for loading, validation
 
 Metadata and embeddings persist on disk and are loaded into memory at startup. Traditional and vector indexes are reconstructed from stored records.
 
-Deletion is logical rather than physical. Metadata updates use temporary files before replacing existing files to reduce the risk of incomplete writes. Full transactional guarantees and crash recovery are outside the initial project scope.
+Deletion is logical rather than physical. Initial save publishes a new processed snapshot and preserves existing snapshots. If the target contains the repository’s `.gitkeep`, the save preserves it and publishes the manifest last. Logical deletion replaces the catalog via a temporary file on the same filesystem. Full transactional guarantees and crash recovery are outside the initial project scope.

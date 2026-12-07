@@ -49,10 +49,10 @@ Implementation must follow the approved technical documentation and development 
 | Step | Milestone | Suggested Branch | Status |
 |---|---|---|---|
 | 8.1 | Development environment | chore/development-environment | Integrated |
-| 8.2 | Dataset acquisition | feature/dataset-foundation | Verified |
-| 8.3 | Core data structures | feature/dataset-foundation | Verified |
-| 8.4 | Storage layer | feature/storage-manager | Pending |
-| 8.5 | Metadata catalog | feature/metadata-catalog | Pending |
+| 8.2 | Dataset acquisition | feature/dataset-foundation | Integrated |
+| 8.3 | Core data structures | feature/dataset-foundation | Integrated |
+| 8.4 | Storage layer | feature/storage-catalog | Verified |
+| 8.5 | Metadata catalog | feature/storage-catalog | Verified |
 | 8.6 | Traditional indexing | feature/bplus-tree | Pending |
 | 8.7 | Embedding generation | feature/embedding-generation | Pending |
 | 8.8 | Vector retrieval | feature/vector-index | Pending |
@@ -121,10 +121,10 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 ## 8. Current Development Checkpoint
 
-**Current milestones:** 8.2 and 8.3 — Dataset acquisition and core data structures
+**Current milestones:** 8.4 and 8.5 — Storage layer and metadata catalog
 
-**Next task:** Review and integrate the dataset foundation batch through the authorized pull request workflow.
+**Next task:** Review and integrate the storage and catalog batch through the authorized pull request workflow.
 
-**Next implementation milestone:** 8.4 — Storage layer, after 8.2 and 8.3 integration.
+**Next implementation milestone:** 8.6 — Traditional indexing, after 8.4 and 8.5 integration.
 
 Update this document whenever milestone progress, dependencies, or acceptance criteria change.

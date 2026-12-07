@@ -214,7 +214,8 @@ The traditional B+ tree and exact vector retrieval must be implemented within th
 - Use the project's Python 3.12 virtual environment.
 - Install Python packages through the virtual environment's interpreter.
 - Maintain Python dependencies in requirements.txt.
-- Manage approved C++ dependencies through CMake FetchContent.
+- Manage nlohmann/json, hnswlib, and Catch2 through CMake FetchContent.
+- Locate the system OpenSSL Crypto library through CMake FindOpenSSL.
 - Pin verified dependency versions for reproducibility.
 - Do not install global packages or modify system configurations without authorization.
 - Do not require administrator privileges unnecessarily.
@@ -227,6 +228,7 @@ Approved C++ dependencies:
 | nlohmann/json | 3.12.0 |
 | hnswlib | 0.8.0 |
 | Catch2 | 3.8.1 |
+| OpenSSL Crypto | System installation |
 
 Report dependency incompatibilities rather than silently replacing approved libraries.
 
