@@ -258,6 +258,10 @@ bool matches(const PreparedPredicate& predicate, const PokemonMetadata& pokemon,
 
 } // namespace
 
+void validate_metadata_predicate(const MetadataPredicate& predicate) {
+    static_cast<void>(prepare(predicate));
+}
+
 MetadataCatalog::MetadataCatalog(std::vector<PokemonMetadata> pokemon, std::vector<MediaRecord> media)
     : pokemon_(std::move(pokemon)), media_(std::move(media)) {
     pokemon_index_.reserve(pokemon_.size());

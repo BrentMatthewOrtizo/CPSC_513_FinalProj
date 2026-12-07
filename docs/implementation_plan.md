@@ -53,10 +53,10 @@ Implementation must follow the approved technical documentation and development 
 | 8.3 | Core data structures | feature/dataset-foundation | Integrated |
 | 8.4 | Storage layer | feature/storage-catalog | Integrated |
 | 8.5 | Metadata catalog | feature/storage-catalog | Integrated |
-| 8.6 | Traditional indexing | feature/indexing-and-embeddings | Verified |
-| 8.7 | Embedding generation | feature/indexing-and-embeddings | Verified |
-| 8.8 | Vector retrieval | feature/vector-index | Pending |
-| 8.9 | Query parser | feature/query-parser | Pending |
+| 8.6 | Traditional indexing | feature/indexing-and-embeddings | Integrated |
+| 8.7 | Embedding generation | feature/indexing-and-embeddings | Integrated |
+| 8.8 | Vector retrieval | feature/vector-search-and-parser | Verified |
+| 8.9 | Query parser | feature/vector-search-and-parser | Verified |
 | 8.10 | Query planner | feature/query-planner | Pending |
 | 8.11 | Query execution engine | feature/query-engine | Pending |
 | 8.12 | Command-line interface | feature/cli | Pending |
@@ -121,10 +121,10 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 ## 8. Current Development Checkpoint
 
-**Current milestones:** 8.6 and 8.7 — Traditional indexing and embedding generation
+**Current milestones:** 8.8 and 8.9 — Vector retrieval and query parser
 
-**Next task:** Review and integrate the indexing and embeddings batch through the authorized pull request workflow.
+**Next task:** Review and integrate the vector retrieval and query parser batch through the authorized pull request workflow.
 
-**Next implementation milestone:** 8.8 — Vector retrieval, after 8.6 and 8.7 integration.
+**Next implementation milestone:** 8.10 — Query planner, after 8.8 and 8.9 integration.
 
 Update this document whenever milestone progress, dependencies, or acceptance criteria change.
