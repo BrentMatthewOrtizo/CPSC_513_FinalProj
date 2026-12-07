@@ -79,3 +79,31 @@ Desktop.ini
 *.tmp
 *.bak
 *.orig
+
+# Local CMake configurations
+CMakeUserPresets.json
+CMakeUserPresets.local.json
+/build-debug/
+/build-release/
+/build-sanitizer/
+/out/
+
+# C++ coverage and profiling artifacts
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+
+# Python coverage and packaging artifacts
+.coverage.*
+htmlcov/
+dist/
+.tox/
+.nox/
+
+# Local agent instructions
+/AGENTS.override.md
+
+# Local environment overrides
+.envrc
