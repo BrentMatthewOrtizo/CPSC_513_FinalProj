@@ -249,11 +249,34 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 - Torchvision 0.29.2 emits a PNG codec deprecation warning. Current decoding and tests passed with the approved dependency pins.
 - The processed catalog, manifest, and embedding references are deferred to the corresponding storage and embedding milestones.
 
+### 2026-12-06 — Storage Layer and Metadata Catalog
+
+- **Milestones:** 8.4 and 8.5
+- **Branch:** `feature/storage-catalog`
+- **Base:** `172e058` on `origin/main` includes the 8.2–8.3 merge (PR #4)
+- **Status:** Verified locally. Awaiting author review.
+
+**Changes**
+
+- Added processed snapshot loading, validation, and initial persistence. Storage verifies IDs and relationships, embedding dimensions, offsets, lengths and normalization, and real media byte sizes and SHA-256 checksums. Logical deletion persists a catalog tombstone through a temporary replacement file.
+- Added an in-memory catalog with ID lookups, typed predicate evaluation, null handling, modality filtering, and live object statistics. Catalog retrieval excludes deleted objects.
+- Documented the author-approved v1 manifest, little-endian float32 format, and system OpenSSL Crypto dependency. Both milestones share a deterministic offline fixture.
+
+**Verification**
+
+- The first CMake configure needed a Homebrew OpenSSL hint. `cmake --preset debug -DOPENSSL_ROOT_DIR=/opt/homebrew/opt/openssl@3` found OpenSSL Crypto 3.5.9.
+- The focused storage suite passed 5 cases before catalog work began. The focused catalog suite passed 5 cases.
+- `cmake --build --preset debug --parallel 4` succeeded, `./build-debug/pokedb` exited with status 0, and `ctest --preset debug` passed all 15 cases. `.venv/bin/python -m pytest -q` passed all 7 cases. `pip check` and `git diff --check` passed.
+
+**Remaining Work**
+
+- The tests use offline embeddings and validate the processed format. The real Generation I embeddings will be generated in 8.7. Hosted CI for this branch awaits the pull request.
+
 ## 3. Current Checkpoint
 
-**Current milestones:** 8.2 and 8.3 — Dataset acquisition and core data structures
+**Current milestones:** 8.4 and 8.5 — Storage layer and metadata catalog
 
-**Next task:** Review and integrate the dataset foundation batch, then begin 8.4 — Storage layer after authorization.
+**Next task:** Review and integrate this batch, then begin 8.6 — Traditional indexing after authorization.
 
 ## 4. Development Entry Template
 

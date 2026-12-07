@@ -38,6 +38,12 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(hnswlib)
 
+# Database core library
+find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+add_library(pokedb_core STATIC src/StorageManager.cpp src/MetadataCatalog.cpp)
+target_include_directories(pokedb_core PUBLIC ${PROJECT_SOURCE_DIR}/headers)
+target_link_libraries(pokedb_core PUBLIC nlohmann_json::nlohmann_json PRIVATE OpenSSL::Crypto)
+
 # Unit and integration testing
 include(CTest)
 
@@ -57,11 +63,14 @@ if(BUILD_TESTING)
     add_executable(pokedb_tests
         tests/test_cpp_environment.cpp
         tests/test_data_model.cpp
+        tests/test_storage.cpp
+        tests/test_metadata_catalog.cpp
     )
     target_include_directories(pokedb_tests PRIVATE ${PROJECT_SOURCE_DIR}/headers)
 
     target_link_libraries(pokedb_tests PRIVATE
         Catch2::Catch2WithMain
+        pokedb_core
         nlohmann_json::nlohmann_json
         hnswlib::hnswlib
     )
@@ -81,12 +90,14 @@ target_include_directories(pokedb PRIVATE
 
 # Link external dependencies
 target_link_libraries(pokedb PRIVATE
+    pokedb_core
     nlohmann_json::nlohmann_json
     hnswlib::hnswlib
 )
 
 # Compiler warnings
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(pokedb_core PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(pokedb PRIVATE
         -Wall
         -Wextra

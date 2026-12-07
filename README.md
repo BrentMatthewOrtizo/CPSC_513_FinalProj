@@ -125,7 +125,9 @@ The script acquires IDs 1–151 from PokéAPI, with one official artwork image a
 
 ## C++ Build
 
-From the repository root, use CMake 3.20 or newer, a C++20 compiler, and Make. The first configure downloads the pinned C++ dependencies from GitHub.
+From the repository root, use CMake 3.20 or newer, a C++20 compiler, Make, and the OpenSSL development library. The first configure downloads the pinned C++ dependencies from GitHub.
+
+On macOS with Homebrew OpenSSL, pass `-DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"` when configuring a preset if CMake needs a location hint. On Ubuntu, the development package is `libssl-dev`.
 
 ```sh
 cmake --preset debug
@@ -159,7 +161,7 @@ The [Environment checks workflow](.github/workflows/environment.yml) runs one Ub
 
 Currently under development. System architecture and experimental planning have been completed.
 
-Python and C++ environment smoke tests are available. Engine and query features are planned.
+The repository includes Generation I acquisition, processed storage, an in-memory metadata catalog, and Python and C++ smoke tests. The CLI and query engine are planned.
 
 ## Acknowledgments
 

@@ -186,6 +186,7 @@ USING INDEX
 
 - Keywords, attribute names, Pokémon names, and type values are case-insensitive.
 - File paths preserve their original case.
+- An absent secondary type or an attribute from the other media modality evaluates as null. Ordinary comparisons with a null attribute do not match. Use `IS NULL` or `IS NOT NULL` to test presence.
 - Single and double quotation marks are supported.
 - Trailing semicolons are optional.
 - Metadata queries return all matches unless a limit is specified.
