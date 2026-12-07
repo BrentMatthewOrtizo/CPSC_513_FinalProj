@@ -45,6 +45,12 @@
 | Bounded min-heap | Efficient exact top-k selection | Requires heap maintenance |
 | HNSW via hnswlib | Efficient approximate retrieval for high-dimensional vectors | Additional memory and imperfect recall |
 
+### Traditional index and embedding configuration
+
+The B+ tree uses order to mean maximum internal children. Leaves store ordered `(attribute, object_id)` pairs and link to the next leaf for range scans. Internal separators are the first pair in the right subtree. This implementation targets unsigned numeric catalog attributes. The catalog remains responsible for residual predicates and tombstone filtering.
+
+Image embeddings use the CPU ResNet-18 average-pooling output, explicit ImageNet-1K V1 weights, RGB input, and the associated resize, crop, and normalization transforms. Audio embeddings use mono clips resampled to 22,050 Hz and 20 MFCC coefficients with a 512-sample FFT, 160-sample hop, and 64 mel bands. Concatenating the mean and population standard deviation of the MFCCs and their first-order deltas gives 80 components. This describes whole clips and discards most temporal ordering. Both modalities are L2-normalized independently, and the processed manifest records preprocessing and package versions.
+
 ## 4. Query Processing
 
 | Decision | Rationale | Trade-off |

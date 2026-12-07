@@ -51,10 +51,10 @@ Implementation must follow the approved technical documentation and development 
 | 8.1 | Development environment | chore/development-environment | Integrated |
 | 8.2 | Dataset acquisition | feature/dataset-foundation | Integrated |
 | 8.3 | Core data structures | feature/dataset-foundation | Integrated |
-| 8.4 | Storage layer | feature/storage-catalog | Verified |
-| 8.5 | Metadata catalog | feature/storage-catalog | Verified |
-| 8.6 | Traditional indexing | feature/bplus-tree | Pending |
-| 8.7 | Embedding generation | feature/embedding-generation | Pending |
+| 8.4 | Storage layer | feature/storage-catalog | Integrated |
+| 8.5 | Metadata catalog | feature/storage-catalog | Integrated |
+| 8.6 | Traditional indexing | feature/indexing-and-embeddings | Verified |
+| 8.7 | Embedding generation | feature/indexing-and-embeddings | Verified |
 | 8.8 | Vector retrieval | feature/vector-index | Pending |
 | 8.9 | Query parser | feature/query-parser | Pending |
 | 8.10 | Query planner | feature/query-planner | Pending |
@@ -121,10 +121,10 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 ## 8. Current Development Checkpoint
 
-**Current milestones:** 8.4 and 8.5 — Storage layer and metadata catalog
+**Current milestones:** 8.6 and 8.7 — Traditional indexing and embedding generation
 
-**Next task:** Review and integrate the storage and catalog batch through the authorized pull request workflow.
+**Next task:** Review and integrate the indexing and embeddings batch through the authorized pull request workflow.
 
-**Next implementation milestone:** 8.6 — Traditional indexing, after 8.4 and 8.5 integration.
+**Next implementation milestone:** 8.8 — Vector retrieval, after 8.6 and 8.7 integration.
 
 Update this document whenever milestone progress, dependencies, or acceptance criteria change.

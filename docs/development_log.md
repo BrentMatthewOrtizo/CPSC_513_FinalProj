@@ -272,11 +272,34 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 
 - The tests use offline embeddings and validate the processed format. The real Generation I embeddings will be generated in 8.7. Hosted CI for this branch awaits the pull request.
 
+### 2026-12-06 — B+ Tree and Generation I Embeddings
+
+- **Milestones:** 8.6 and 8.7
+- **Branch:** `feature/indexing-and-embeddings`
+- **Base:** `3745210` on `origin/main` includes the 8.4–8.5 merge (PR #5)
+- **Status:** Verified locally. Awaiting author review.
+
+**Changes**
+
+- Added an in-memory B+ tree with composite unsigned attribute and object-ID keys, configurable node order, insertion, leaf and internal splits, point lookup, and linked-leaf ranges.
+- Added a ResNet-18 and MFCC preprocessing pipeline that writes L2-normalized vectors, media references, and the processed v1 manifest. Successful generation preserves the raw acquisition snapshot and records model settings.
+- Added an application-side dataset validation utility and documented the index handoff to the query engine.
+
+**Verification**
+
+- The B+ tree matched a sorted reference across orders 3, 4, 5, 16, 32, and 64. Tests verify occupancy, balanced depth, separator keys, leaf links, and duplicate attributes. A catalog fixture verifies index results against a metadata scan.
+- `.venv/bin/python scripts/generate_embeddings.py --cache-dir data/raw/.acquisition/torch-hub` generated the full Generation I snapshot. `./build-debug/pokedb_validate_dataset data` loaded and validated 151 Pokémon, 302 media records, 151 image vectors, and 151 audio vectors. The embedding files total 357,568 bytes.
+- `cmake --build --preset debug --parallel 4`, `./build-debug/pokedb`, `ctest --preset debug`, `.venv/bin/python -m pytest -q`, `pip check`, and `git diff --check` passed. The full suite passed 19 CTest cases and 10 pytest cases.
+
+**Remaining Work**
+
+- Index selection and predicate execution are part of the query planner and engine milestones. Exact and approximate vector retrieval come next in 8.8.
+
 ## 3. Current Checkpoint
 
-**Current milestones:** 8.4 and 8.5 — Storage layer and metadata catalog
+**Current milestones:** 8.6 and 8.7 — Traditional indexing and embedding generation
 
-**Next task:** Review and integrate this batch, then begin 8.6 — Traditional indexing after authorization.
+**Next task:** Review and integrate this batch, then begin 8.8 — Vector retrieval after authorization.
 
 ## 4. Development Entry Template
 
