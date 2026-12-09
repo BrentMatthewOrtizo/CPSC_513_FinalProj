@@ -300,7 +300,7 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 - **Milestones:** 8.8 and 8.9
 - **Branch:** `feature/vector-search-and-parser`
 - **Base:** `a46149b` on `origin/main` includes the 8.6–8.7 merge (PR #6)
-- **Status:** Verified locally. Awaiting author review.
+- **Status:** Integrated into `main` in PR #7 (`2b1532c`).
 
 **Changes**
 
@@ -316,13 +316,13 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 
 **Remaining Work**
 
-- Query planning, execution, media-reference resolution, and hybrid strategy selection are later milestones. Hosted CI awaits the pull request.
+- Query planning starts in 8.10. Execution, media-reference resolution, and hybrid retrieval follow in 8.11.
 
 ## 3. Current Checkpoint
 
-**Current milestones:** 8.8 and 8.9 — Vector retrieval and query parser
+**Latest integrated milestones:** 8.8 and 8.9 — Vector retrieval and query parser.
 
-**Next task:** Review and integrate this batch, then hand off to 8.10 — Query planner.
+**Next milestone:** 8.10 — Query planner (`feature/query-planner`).
 
 ## 4. Development Entry Template
 
