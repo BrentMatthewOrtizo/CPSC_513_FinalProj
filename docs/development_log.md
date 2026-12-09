@@ -318,11 +318,24 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 
 - Query planning starts in 8.10. Execution, media-reference resolution, and hybrid retrieval follow in 8.11.
 
+### 2026-12-08 — 8.10 Query Planner
+
+- **Branch:** `feature/query-planner`, based on `d853312` from the refreshed `origin/main`. PR #7 (`2b1532c`) supplies vector retrieval and parsing. PR #8 (`d853312`) supplies the handoff documentation.
+- **Status:** Verified locally on Manny’s Ubuntu 24.04.1 WSL2 checkout, pending review.
+- **Changes:** Added physical plan selection for metadata, similarity, and hybrid queries, point lookup plans, and shared planning for EXPLAIN. The planner validates explicit strategy overrides and emits B+ tree bounds where applicable.
+- **Engineering decisions:** AUTO uses live catalog counts and available indexes. For hybrid queries, the 25% cutoff uses an upper bound derived from object ID or primary-type equality. Catalog-wide type counts can overestimate one modality’s candidates. The cutoff has fixture coverage and awaits performance evaluation.
+- **Verification:** `cmake --preset debug -DFETCHCONTENT_UPDATES_DISCONNECTED=ON` and `cmake --build --preset debug --parallel 4` succeeded using cached dependencies. `ctest --preset debug` passed 28 baseline cases and all 33 cases after implementation. `./build-debug/pokedb_tests '[planner]'` passed 93 assertions across 5 offline cases. `./build-debug/pokedb` exited successfully.
+- **Python:** `.venv/bin/python --version` reported 3.12.3, `.venv/bin/python -m pip check` found no broken requirements, and `.venv/bin/python -m pytest -q` passed all 10 cases with 13 TorchVision deprecation warnings.
+- **Documentation:** Updated the roadmap and the Planner and Executor Handoff. Query execution, reference resolution, adaptive overfetching, and exact fallback are tracked in 8.11.
+- **Manual actions:** Author review before commit.
+
 ## 3. Current Checkpoint
 
 **Latest integrated milestones:** 8.8 and 8.9 — Vector retrieval and query parser.
 
-**Next milestone:** 8.10 — Query planner (`feature/query-planner`).
+**Current milestone:** 8.10 — Query planner verified on `feature/query-planner`, pending review.
+
+**Subsequent milestone:** 8.11 — Query execution engine.
 
 ## 4. Development Entry Template
 

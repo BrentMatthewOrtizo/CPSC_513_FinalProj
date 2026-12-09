@@ -57,7 +57,7 @@ Implementation must follow the approved technical documentation and development 
 | 8.7 | Embedding generation | feature/indexing-and-embeddings | Integrated |
 | 8.8 | Vector retrieval | feature/vector-search-and-parser | Integrated |
 | 8.9 | Query parser | feature/vector-search-and-parser | Integrated |
-| 8.10 | Query planner | feature/query-planner | Pending |
+| 8.10 | Query planner | feature/query-planner | Verified, pending review |
 | 8.11 | Query execution engine | feature/query-engine | Pending |
 | 8.12 | Command-line interface | feature/cli | Pending |
 | 8.13 | Synthetic datasets | feature/synthetic-datasets | Pending |
@@ -75,7 +75,7 @@ Independent milestones may be developed concurrently when their dependencies and
 | 8.1.1 | Verify installed development tools | Verified |
 | 8.1.2 | Configure CMake and C++20 | Verified |
 | 8.1.3 | Configure C++ dependencies | Verified |
-| 8.1.4 | Configure Python virtual environment | Verified on Brent's machine |
+| 8.1.4 | Configure Python virtual environment | Verified on Brent’s machine and Manny’s Ubuntu WSL checkout |
 | 8.1.5 | Configure and verify Python dependencies | Verified on macOS ARM64 and Linux ARM64/x86-64 |
 | 8.1.6 | Test C++ compilation and execution | Verified on macOS ARM64 and Linux x86-64 |
 | 8.1.7 | Verify Catch2 and CTest integration | Verified on macOS ARM64 and Linux x86-64 |
@@ -123,6 +123,8 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 **Latest integrated milestones:** 8.8 and 8.9 — Vector retrieval and query parser (PR #7, `2b1532c`).
 
-**Next implementation milestone:** 8.10 — Query planner (`feature/query-planner`).
+**Current milestone:** 8.10 — Query planner verified on `feature/query-planner`, pending review.
+
+**Subsequent milestone:** 8.11 — Query execution engine.
 
 Update this document whenever milestone progress, dependencies, or acceptance criteria change.
