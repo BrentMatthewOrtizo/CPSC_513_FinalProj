@@ -35,6 +35,10 @@ public:
     static void save(const std::filesystem::path& dataset_root, const StoredDataset& dataset);
     // Persist the tombstone. Return false if the object is absent or already deleted.
     static bool mark_deleted(const std::filesystem::path& dataset_root, std::uint64_t object_id);
+private:
+    friend class QueryEngine;
+    [[nodiscard]] static std::vector<float> read_query_vector(
+        const std::filesystem::path& path, std::uint32_t dimension);
 };
 
 } // namespace pokedb

@@ -45,6 +45,11 @@ public:
     [[nodiscard]] const CatalogStatistics& statistics() const noexcept { return statistics_; }
 
 private:
+    friend class QueryEngine;
+    [[nodiscard]] std::vector<const MediaRecord*> search(
+        std::span<const MetadataPredicate> predicates, std::optional<MediaType> modality,
+        std::optional<std::span<const std::uint64_t>> candidates) const;
+    void mark_deleted(std::uint64_t object_id);
     std::vector<PokemonMetadata> pokemon_;
     std::vector<MediaRecord> media_;
     std::unordered_map<std::uint32_t, std::size_t> pokemon_index_;

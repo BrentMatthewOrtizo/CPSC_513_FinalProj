@@ -42,6 +42,7 @@ FetchContent_MakeAvailable(hnswlib)
 find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 add_library(pokedb_core STATIC
     src/StorageManager.cpp src/MetadataCatalog.cpp src/BPlusTree.cpp src/VectorIndex.cpp src/QueryParser.cpp src/QueryPlanner.cpp
+    src/QueryEngine.cpp
 )
 target_include_directories(pokedb_core PUBLIC ${PROJECT_SOURCE_DIR}/headers)
 target_include_directories(pokedb_core SYSTEM PRIVATE $<TARGET_PROPERTY:hnswlib::hnswlib,INTERFACE_INCLUDE_DIRECTORIES>)
@@ -72,6 +73,7 @@ if(BUILD_TESTING)
         tests/test_vector_index.cpp
         tests/test_query_parser.cpp
         tests/test_query_planner.cpp
+        tests/test_query_engine.cpp
     )
     target_include_directories(pokedb_tests PRIVATE ${PROJECT_SOURCE_DIR}/headers)
 

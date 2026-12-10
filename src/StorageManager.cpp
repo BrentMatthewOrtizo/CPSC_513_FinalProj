@@ -233,12 +233,13 @@ float convert_endian(float value) {
     return value;
 }
 
-std::vector<float> read_vectors(const fs::path& path, std::uint32_t dimension) {
+std::vector<float> read_vectors(const fs::path& path, std::uint32_t dimension, bool single_vector = false) {
     if (dimension == 0) {
         invalid("Embedding dimension is zero");
     }
     const auto size = fs::file_size(path);
-    if (size % (std::uint64_t{dimension} * sizeof(float)) != 0 ||
+    const auto stride = std::uint64_t{dimension} * sizeof(float);
+    if (size % stride != 0 || (single_vector && size != stride) ||
         size > static_cast<std::uintmax_t>(std::numeric_limits<std::streamsize>::max()) ||
         size / sizeof(float) > std::vector<float>{}.max_size()) {
         invalid("Invalid embedding file length: " + path.string());
@@ -526,6 +527,10 @@ void StorageManager::save(const fs::path& dataset_root, const StoredDataset& dat
         fs::rename(staging.path, processed);
         staging.path.clear();
     }
+}
+
+std::vector<float> StorageManager::read_query_vector(const fs::path& path, std::uint32_t dimension) {
+    return read_vectors(path, dimension, true);
 }
 
 bool StorageManager::mark_deleted(const fs::path& dataset_root, std::uint64_t object_id) {

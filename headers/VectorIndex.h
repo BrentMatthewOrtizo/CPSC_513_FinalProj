@@ -48,6 +48,7 @@ public:
         std::optional<std::uint64_t> exclude = std::nullopt) const;
 
 private:
+    friend class QueryEngine;
     struct AnnState;
 
     [[nodiscard]] std::span<const float> vector_at(std::size_t position) const noexcept;
