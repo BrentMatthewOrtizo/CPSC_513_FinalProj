@@ -34,6 +34,12 @@ public:
     [[nodiscard]] QueryResult execute(const Query& query);
 
 private:
+    friend class BenchmarkAccess;
+    struct AnnWork {
+        std::size_t rounds = 0;
+        std::size_t candidates = 0;
+    };
+    mutable AnnWork* benchmark_ann_work_ = nullptr;
     struct Reference {
         MediaType modality;
         std::optional<std::uint64_t> object_id;

@@ -207,6 +207,19 @@ ctest --preset debug
 
 CTest discovers the Catch2 cases for storage, indexing, retrieval, parsing, planning, execution, and the terminal interface. The Debug test preset fails if it discovers zero tests.
 
+## Run Benchmarks
+
+Build the Release preset and run a dataset-free test suite separately from performance measurements. With a processed Generation I snapshot available, use a new output directory for a small benchmark smoke run.
+
+```sh
+cmake --preset release
+cmake --build --preset release --parallel 4
+./build-release/pokedb_benchmark data data/results/d0-smoke --smoke --parameter-sweeps --correctness
+.venv/bin/python scripts/plot_results.py --run D0=data/results/d0-smoke --output-dir data/results/smoke-plots
+```
+
+For the full evaluation, run the Release benchmark sequentially on D0–D3 without `--smoke`. Use `--parameter-sweeps --correctness` on D2 or use `--correctness` on a separate smaller run. See the [experimental methodology](docs/experimental_methodology.md#11-benchmark-runner) for coverage and metric definitions.
+
 ## Continuous Integration
 
 The [Environment checks workflow](.github/workflows/environment.yml) runs one Ubuntu 24.04 job for pull requests targeting `main` and pushes to `main`. It builds the Debug preset, runs the executable and CTest, installs the Linux CPU wheels, and runs `pip check` and pytest. The smoke tests use generated inputs.

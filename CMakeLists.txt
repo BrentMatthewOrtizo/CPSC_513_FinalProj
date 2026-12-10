@@ -92,11 +92,19 @@ if(BUILD_TESTING)
     )
 
     catch_discover_tests(pokedb_tests)
+    add_test(NAME benchmark_fixture COMMAND pokedb_benchmark --self-test)
 endif()
 
 # Database executable
 add_executable(pokedb
     src/main.cpp
+)
+
+add_executable(pokedb_benchmark src/Benchmark.cpp)
+target_link_libraries(pokedb_benchmark PRIVATE pokedb_core)
+target_compile_definitions(pokedb_benchmark PRIVATE
+    POKEDB_BENCH_BUILD="$<CONFIG>"
+    POKEDB_BENCH_COMPILER="${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}"
 )
 
 add_executable(pokedb_validate_dataset src/ValidateDataset.cpp)
@@ -108,6 +116,7 @@ target_link_libraries(pokedb PRIVATE pokedb_cli)
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     target_compile_options(pokedb_core PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(pokedb_cli PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(pokedb_benchmark PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(pokedb PRIVATE
         -Wall
         -Wextra

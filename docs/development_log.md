@@ -364,13 +364,25 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 - **Documentation** Added generation instructions to the README, recorded the sampling configuration in the methodology, and updated the roadmap.
 - **Next step** Author review. Performance experiments are tracked in 8.14.
 
+### 2026-12-09 — 8.14 Experimental Evaluation
+
+- **Branch** `experiment/performance-evaluation` from `origin/main` at `4c35112` (synthetic datasets PR #12).
+- **Status** Verified locally in Ubuntu WSL, pending author review.
+- **Implementation** Added a Release benchmark executable and CSV analysis. Benchmarks run deterministic, single-threaded workloads and record actual selectivity, recall, ANN rounds, fallback, construction time, storage size, and process RSS. Timing excludes correctness validation and CSV output.
+- **Verification** Release and Debug builds succeeded. The Release smoke run produced CSV and PNG outputs. The Debug CTest suite passed 42 cases. The Python analysis tests passed 2 focused cases and full pytest passed 19, with 13 TorchVision deprecation warnings. `pip check` found no broken requirements.
+- **Measured runs** D0–D3 produced 295,426 timing samples and two untimed correctness markers. Runs used seed 42, up to 100 distinct queries, 20 warm-ups, 10 query repetitions, and 3 build repetitions. D2 ran tree order and additional HNSW parameter sweeps. D1 passed W10–W11 on a separate fixture. The 360-row summary, four figures, raw CSVs, and run metadata are retained locally under `data/results/evaluation-8.14`. Smoke data are stored separately.
+- **D3 search** Median point lookup was 143 µs for the scan and 0.138 µs for the B+ tree. At k=10 and efSearch=50, median image search was 16.0 ms exact and 0.111 ms ANN with 100% mean Recall@10. Audio was 2.45 ms exact and 34.6 µs ANN with 99.8% mean Recall@10.
+- **D3 planning** At 1.98% actual image selectivity, FILTER_FIRST took 0.555 ms median and VECTOR_FIRST took 94.7 ms. AUTO chose VECTOR_FIRST and took 94.7 ms. At 100% selectivity, VECTOR_FIRST took 0.121 ms and FILTER_FIRST 42.3 ms. For D3 metadata ranges targeting 1% selectivity, actual mean selectivity was 3.01%. INDEX took 9.06 ms median and SCAN took 1.77 ms. The current plan uses one range bound for the B+ tree and evaluates the other as a catalog predicate.
+- **Limitations** Results describe one WSL host. Candidate counts omit internal HNSW graph distance comparisons. B+ tree size is a leaf payload lower bound and RSS covers the entire process. GCC 13 emitted a Release `-Wmaybe-uninitialized` warning in the existing similarity reference code.
+- **Next step** Author review, then final deliverables in 8.15.
+
 ## 3. Current Checkpoint
 
-**Latest integrated milestone:** 8.12 — Command-line interface (PR #11, `876a9ac`).
+**Latest integrated milestone:** 8.13 — Synthetic datasets (PR #12, `4c35112`).
 
-**Current milestone:** 8.13 — Synthetic datasets verified on `feature/synthetic-datasets`, pending review.
+**Current milestone:** 8.14 — Experimental evaluation verified on `experiment/performance-evaluation`, pending review.
 
-**Subsequent milestone:** 8.14 — Experimental evaluation.
+**Subsequent milestone:** 8.15 — Final deliverables.
 
 ## 4. Development Entry Template
 
