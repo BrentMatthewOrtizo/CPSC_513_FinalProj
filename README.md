@@ -154,6 +154,19 @@ After acquiring the raw Generation I snapshot and building the Debug preset, run
 
 The first run may download the official pretrained ResNet-18 checkpoint. Subsequent runs can reuse the cache. The generator writes a new `data/processed/` snapshot and preserves existing output. Give `--data-dir` a separate dataset root containing a raw snapshot to generate another copy.
 
+## Generate Synthetic Datasets
+
+Generate a benchmark snapshot from an existing, validated Generation I processed dataset.
+
+```sh
+.venv/bin/python scripts/generate_synthetic_data.py --size d1
+./build-debug/pokedb_validate_dataset data/synthetic/d1
+```
+
+The sizes `d1`, `d2`, and `d3` produce 1,000, 10,000, and 100,000 media objects, respectively. Each synthetic Pokémon has one image embedding and one audio embedding. The defaults read from `data/processed`, save under `data/synthetic/<size>/processed`, and use seed 42. Override these with `--source-dir`, `--output-dir`, and `--seed`. Choose a new output root for each run that you want to retain.
+
+The generator uses existing metadata and vectors, so it needs no media downloads or model inference. To query the generated snapshot, pass its dataset root to PokéDB, for example `./build-debug/pokedb --data-dir data/synthetic/d1`.
+
 ## Run Queries
 
 Start PokéDB from the repository root after generating a processed dataset:

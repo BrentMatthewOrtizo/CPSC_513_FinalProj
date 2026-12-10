@@ -27,6 +27,8 @@ Evaluate the efficiency, accuracy, and scalability of traditional indexing, exac
 
 Synthetic datasets use clustered embeddings derived from real embedding centers and sampled Pokémon metadata profiles. All datasets are maintained separately and generated reproducibly.
 
+The generator samples real Pokémon profiles uniformly with replacement from profiles with both live modalities. Each sampled profile uses its own real image and audio centers, taking the smallest live object ID per modality if a profile contains multiple records. In each space, it adds independent Gaussian noise with a per-coordinate standard deviation of `0.15 / sqrt(dimension)`, then L2-normalizes the vector. The default seed is 42. The manifest records the source snapshot hashes, source embedding settings, seed, algorithm, and NumPy version. Compare reproducible runs with the same source snapshot and software environment.
+
 Dataset sizes are planned targets, subject to successful acquisition and generation.
 
 ## 3. Benchmark Workloads

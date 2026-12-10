@@ -352,13 +352,25 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 - **Documentation:** Added terminal usage to the README and updated the roadmap for 8.11 integration and 8.12 verification.
 - **Next step:** Author review. Synthetic dataset generation is tracked in 8.13.
 
+### 2026-12-09 — 8.13 Synthetic Datasets
+
+- **Branch** `feature/synthetic-datasets` from `origin/main` at `876a9ac` (CLI PR #11).
+- **Status** Verified locally in Ubuntu WSL, pending author review.
+- **Changes** Added D1, D2, and D3 generation from a real processed snapshot. The generator samples paired live centers, assigns new synthetic IDs, and writes normalized image and audio embeddings in the v1 storage format. It stages output before publishing and rejects an existing destination.
+- **Engineering decisions** Sample profiles uniformly with replacement. Perturb each embedding space with independent Gaussian noise scaled by dimension and normalize the result. Record seed, NumPy version, source hashes, and source embedding settings for reproducibility.
+- **Python verification** The focused generator suite passed all 7 cases. `.venv/bin/python -m pip check` found no broken requirements. The full Python suite passed all 17 cases with 13 TorchVision deprecation warnings, using a temporary Numba cache.
+- **C++ verification** The Debug build succeeded and CTest passed all 41 cases. After an initial sandbox failure to write the CTest log, the rerun completed with write access.
+- **Dataset verification** Generated D1, D2, and D3 in temporary storage with seed 42 from Generation I. `pokedb_validate_dataset` loaded all three and confirmed 1,000, 10,000, and 100,000 media objects. The CLI returned ranked exact image matches on D1.
+- **Documentation** Added generation instructions to the README, recorded the sampling configuration in the methodology, and updated the roadmap.
+- **Next step** Author review. Performance experiments are tracked in 8.14.
+
 ## 3. Current Checkpoint
 
-**Latest integrated milestone:** 8.11 — Query execution engine (PR #10, `5484bda`).
+**Latest integrated milestone:** 8.12 — Command-line interface (PR #11, `876a9ac`).
 
-**Current milestone:** 8.12 — Command-line interface verified on `feature/cli`, pending review.
+**Current milestone:** 8.13 — Synthetic datasets verified on `feature/synthetic-datasets`, pending review.
 
-**Subsequent milestone:** 8.13 — Synthetic datasets.
+**Subsequent milestone:** 8.14 — Experimental evaluation.
 
 ## 4. Development Entry Template
 
