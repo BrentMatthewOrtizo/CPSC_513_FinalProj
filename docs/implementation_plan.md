@@ -59,8 +59,8 @@ Implementation must follow the approved technical documentation and development 
 | 8.9 | Query parser | feature/vector-search-and-parser | Integrated |
 | 8.10 | Query planner | feature/query-planner | Integrated |
 | 8.11 | Query execution engine | feature/query-engine | Integrated |
-| 8.12 | Command-line interface | feature/cli | Verified, pending review |
-| 8.13 | Synthetic datasets | feature/synthetic-datasets | Pending |
+| 8.12 | Command-line interface | feature/cli | Integrated |
+| 8.13 | Synthetic datasets | feature/synthetic-datasets | Verified, pending review |
 | 8.14 | Experimental evaluation | experiment/performance-evaluation | Pending |
 | 8.15 | Final deliverables | docs/final-deliverables | Pending |
 
@@ -121,10 +121,10 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 ## 8. Current Development Checkpoint
 
-**Latest integrated milestone:** 8.11 — Query execution engine (PR #10, `5484bda`).
+**Latest integrated milestone:** 8.12 — Command-line interface (PR #11, `876a9ac`).
 
-**Current milestone:** 8.12 — Command-line interface verified on `feature/cli`, pending review.
+**Current milestone:** 8.13 — Synthetic datasets verified on `feature/synthetic-datasets`, pending review.
 
-**Subsequent milestone:** 8.13 — Synthetic datasets.
+**Subsequent milestone:** 8.14 — Experimental evaluation.
 
 Update this document whenever milestone progress, dependencies, or acceptance criteria change.
