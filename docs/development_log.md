@@ -340,13 +340,25 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 - **Documentation:** Updated the query engine handoff and roadmap, including the 8.10 integration status.
 - **Next step:** Author review. Command-line interaction is tracked in 8.12.
 
+### 2026-12-09 — 8.12 Command-Line Interface
+
+- **Branch:** `feature/cli` from `origin/main` at `5484bda` (query engine PR #10).
+- **Status:** Verified locally in Ubuntu WSL, pending author review.
+- **Changes:** Added interactive and piped input for existing query commands, with result rows, plans, statistics, errors, and help. `--data-dir` selects the dataset, and `--help` works without one. Updated the CI startup smoke command to use `--help`.
+- **Engineering decisions:** Read one query per line through the existing parser and engine. Show prompts on terminals and keep batch output free of prompts. Continue after a query error and return a nonzero batch status if any query failed. Include approximate and exact fallback indicators in retrieval output.
+- **Verification:** Cached Debug configuration and `cmake --build build-debug --parallel 4` succeeded. `./build-debug/pokedb --help` succeeded without a dataset. `./build-debug/pokedb_tests '[cli]'` passed 3 cases and 33 assertions. `ctest --test-dir build-debug --output-on-failure --no-tests=error` passed all 41 cases.
+- **Application smoke:** Piped EXPLAIN, metadata and ANN FIND, STATS, and EXIT into `pokedb --data-dir data` against the local Generation I snapshot. Both modalities reported 151 live objects.
+- **Python:** `.venv/bin/python -m pip check` found no broken requirements. With a temporary `NUMBA_CACHE_DIR`, `.venv/bin/python -B -m pytest -q -p no:cacheprovider` passed all 10 cases with 13 TorchVision deprecation warnings.
+- **Documentation:** Added terminal usage to the README and updated the roadmap for 8.11 integration and 8.12 verification.
+- **Next step:** Author review. Synthetic dataset generation is tracked in 8.13.
+
 ## 3. Current Checkpoint
 
-**Latest integrated milestone:** 8.10 — Query planner (PR #9, `0f65bf5`).
+**Latest integrated milestone:** 8.11 — Query execution engine (PR #10, `5484bda`).
 
-**Current milestone:** 8.11 — Query execution engine verified on `feature/query-engine`, pending review.
+**Current milestone:** 8.12 — Command-line interface verified on `feature/cli`, pending review.
 
-**Subsequent milestone:** 8.12 — Command-line interface.
+**Subsequent milestone:** 8.13 — Synthetic datasets.
 
 ## 4. Development Entry Template
 
