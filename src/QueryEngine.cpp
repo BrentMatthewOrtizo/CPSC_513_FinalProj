@@ -156,6 +156,10 @@ FindResult QueryEngine::find(const FindQuery& query) const {
         auto requested = std::min(limit, available);
         for (;;) {
             matches = index.search_ann(embedding, requested, reference->object_id);
+            if (benchmark_ann_work_) {
+                ++benchmark_ann_work_->rounds;
+                benchmark_ann_work_->candidates += matches.size();
+            }
             std::vector<std::uint64_t> ids;
             ids.reserve(matches.size());
             std::ranges::transform(matches, std::back_inserter(ids), &Neighbor::object_id);

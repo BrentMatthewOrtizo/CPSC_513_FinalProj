@@ -164,6 +164,16 @@ void VectorIndex::build_ann(HnswSettings settings) {
     ann_ = std::move(state);
 }
 
+void VectorIndex::set_benchmark_search_breadth(std::size_t breadth) {
+    if (ann_->graph) {
+        ann_->graph->setEf(breadth);
+    }
+}
+
+std::size_t VectorIndex::benchmark_serialized_size() const {
+    return ann_->graph ? ann_->graph->indexFileSize() : 0;
+}
+
 std::vector<Neighbor> VectorIndex::search_ann(
     std::span<const float> query, std::size_t k, std::optional<std::uint64_t> exclude) const {
     if (!ann_) {

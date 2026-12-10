@@ -49,6 +49,9 @@ public:
 
 private:
     friend class QueryEngine;
+    friend class BenchmarkAccess;
+    void set_benchmark_search_breadth(std::size_t breadth);
+    [[nodiscard]] std::size_t benchmark_serialized_size() const;
     struct AnnState;
 
     [[nodiscard]] std::span<const float> vector_at(std::size_t position) const noexcept;
