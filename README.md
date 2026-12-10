@@ -132,15 +132,15 @@ On macOS with Homebrew OpenSSL, pass `-DOPENSSL_ROOT_DIR="$(brew --prefix openss
 ```sh
 cmake --preset debug
 cmake --build --preset debug --parallel 4
-./build-debug/pokedb
+./build-debug/pokedb --help
 ```
 
-The current executable is a startup smoke check and exits with status `0`. For an application-only Release build, use the `release` preset.
+Use `--help` to check the executable before you have a processed dataset. For an application-only build, use the `release` preset.
 
 ```sh
 cmake --preset release
 cmake --build --preset release --parallel 4
-./build-release/pokedb
+./build-release/pokedb --help
 ```
 
 ## Generate Embeddings
@@ -153,6 +153,26 @@ After acquiring the raw Generation I snapshot and building the Debug preset, run
 ```
 
 The first run may download the official pretrained ResNet-18 checkpoint. Subsequent runs can reuse the cache. The generator writes a new `data/processed/` snapshot and preserves existing output. Give `--data-dir` a separate dataset root containing a raw snapshot to generate another copy.
+
+## Run Queries
+
+Start PokéDB from the repository root after generating a processed dataset:
+
+```sh
+./build-debug/pokedb --data-dir data
+```
+
+The dataset root defaults to `data`. Enter one complete query per line at the prompt. For example:
+
+```text
+FIND IMAGE WHERE primary_type = 'fire' LIMIT 5
+EXPLAIN FIND IMAGE WHERE base_stat_total >= 500 USING INDEX
+FIND AUDIO SIMILAR TO 'raw/audio/6.ogg' LIMIT 5 USING ANN
+STATS
+EXIT
+```
+
+Use `HELP` to list commands or end input to quit. You can pipe commands into the program or redirect a file with one query per line. Batch mode sends results to stdout and errors to stderr. It continues after query errors and exits with status 1 if any query failed. Invalid startup arguments exit with status 2. DELETE persists a tombstone in the selected dataset.
 
 ## B+ Tree Lookup
 
@@ -172,7 +192,7 @@ After building the `debug` preset, run CTest from the repository root.
 ctest --preset debug
 ```
 
-CTest discovers the Catch2 cases for storage, indexing, vector retrieval, and parsing. The Debug test preset fails if it discovers zero tests.
+CTest discovers the Catch2 cases for storage, indexing, retrieval, parsing, planning, execution, and the terminal interface. The Debug test preset fails if it discovers zero tests.
 
 ## Continuous Integration
 
@@ -182,7 +202,7 @@ The [Environment checks workflow](.github/workflows/environment.yml) runs one Ub
 
 Currently under development. System architecture and experimental planning have been completed.
 
-The repository includes Generation I acquisition and embeddings, processed storage, a metadata catalog, a B+ tree, vector search, a query parser, and Python and C++ tests. The query planner, execution engine, and interactive CLI are planned.
+The repository includes Generation I acquisition and embeddings, processed storage, a metadata catalog, a B+ tree, vector search, a query parser, and Python and C++ tests. The query planner, execution engine, and terminal interface support structured, similarity, and hybrid queries.
 
 ## Acknowledgments
 

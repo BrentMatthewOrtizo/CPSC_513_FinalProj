@@ -48,6 +48,11 @@ target_include_directories(pokedb_core PUBLIC ${PROJECT_SOURCE_DIR}/headers)
 target_include_directories(pokedb_core SYSTEM PRIVATE $<TARGET_PROPERTY:hnswlib::hnswlib,INTERFACE_INCLUDE_DIRECTORIES>)
 target_link_libraries(pokedb_core PUBLIC nlohmann_json::nlohmann_json PRIVATE OpenSSL::Crypto hnswlib::hnswlib)
 
+# Terminal interface shared by the executable and stream-based integration tests.
+add_library(pokedb_cli STATIC src/Cli.cpp)
+target_include_directories(pokedb_cli PUBLIC ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(pokedb_cli PRIVATE pokedb_core)
+
 # Unit and integration testing
 include(CTest)
 
@@ -74,11 +79,13 @@ if(BUILD_TESTING)
         tests/test_query_parser.cpp
         tests/test_query_planner.cpp
         tests/test_query_engine.cpp
+        tests/test_cli.cpp
     )
     target_include_directories(pokedb_tests PRIVATE ${PROJECT_SOURCE_DIR}/headers)
 
     target_link_libraries(pokedb_tests PRIVATE
         Catch2::Catch2WithMain
+        pokedb_cli
         pokedb_core
         nlohmann_json::nlohmann_json
         hnswlib::hnswlib
@@ -95,21 +102,12 @@ add_executable(pokedb
 add_executable(pokedb_validate_dataset src/ValidateDataset.cpp)
 target_link_libraries(pokedb_validate_dataset PRIVATE pokedb_core)
 
-# Header directory
-target_include_directories(pokedb PRIVATE
-    ${PROJECT_SOURCE_DIR}/headers
-)
-
-# Link external dependencies
-target_link_libraries(pokedb PRIVATE
-    pokedb_core
-    nlohmann_json::nlohmann_json
-    hnswlib::hnswlib
-)
+target_link_libraries(pokedb PRIVATE pokedb_cli)
 
 # Compiler warnings
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     target_compile_options(pokedb_core PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(pokedb_cli PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(pokedb PRIVATE
         -Wall
         -Wextra

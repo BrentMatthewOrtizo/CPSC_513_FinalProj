@@ -28,7 +28,7 @@ jobs:
         run: |
           cmake --preset debug
           cmake --build --preset debug --parallel 4
-          ./build-debug/pokedb
+          ./build-debug/pokedb --help
           ctest --preset debug
 
       - name: Install Python dependencies
