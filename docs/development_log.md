@@ -329,13 +329,24 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 - **Documentation:** Updated the roadmap and the Planner and Executor Handoff. Query execution, reference resolution, adaptive overfetching, and exact fallback are tracked in 8.11.
 - **Manual actions:** Author review before commit.
 
+### 2026-12-09 — 8.11 Query Execution Engine
+
+- **Branch:** `feature/query-engine` from `origin/main` at `0f65bf5` (planner PR #9).
+- **Status:** Verified locally in Ubuntu WSL, pending author review.
+- **Changes:** Executed structured scans and B+ tree lookups, exact and ANN similarity, and both hybrid strategies. Added object ID, catalog path, and standalone vector reference resolution. Added typed results for GET, DELETE, EXPLAIN, and administrative commands.
+- **Engineering decisions:** Build the `base_stat_total` B+ tree at startup and apply catalog predicates to index candidates. Vector-first doubles the requested ANN set up to index exhaustion and uses filtered exact search when the result is short. The in-memory catalog gates all lookups after persistent deletion, including IDs retained in the startup indexes.
+- **Verification:** CMake Debug configuration with cached dependencies and the Debug build succeeded. `./build-debug/pokedb_tests '[engine]'` passed 5 offline cases and 60 assertions. `ctest --test-dir build-debug --output-on-failure --no-tests=error` passed all 38 cases. `.venv/bin/python -m pip check` found no broken requirements.
+- **Python regression:** The initial pytest run stopped during collection because Numba could not write its cache. With `NUMBA_CACHE_DIR` pointing to a writable temporary directory, `.venv/bin/python -B -m pytest -q -p no:cacheprovider` passed all 10 cases with 13 TorchVision deprecation warnings.
+- **Documentation:** Updated the query engine handoff and roadmap, including the 8.10 integration status.
+- **Next step:** Author review. Command-line interaction is tracked in 8.12.
+
 ## 3. Current Checkpoint
 
-**Latest integrated milestones:** 8.8 and 8.9 — Vector retrieval and query parser.
+**Latest integrated milestone:** 8.10 — Query planner (PR #9, `0f65bf5`).
 
-**Current milestone:** 8.10 — Query planner verified on `feature/query-planner`, pending review.
+**Current milestone:** 8.11 — Query execution engine verified on `feature/query-engine`, pending review.
 
-**Subsequent milestone:** 8.11 — Query execution engine.
+**Subsequent milestone:** 8.12 — Command-line interface.
 
 ## 4. Development Entry Template
 

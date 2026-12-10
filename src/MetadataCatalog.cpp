@@ -309,21 +309,51 @@ const MediaRecord* MetadataCatalog::find_media(std::uint64_t object_id) const {
 
 std::vector<const MediaRecord*> MetadataCatalog::search(
     std::span<const MetadataPredicate> predicates, std::optional<MediaType> modality) const {
+    return search(predicates, modality, std::nullopt);
+}
+
+std::vector<const MediaRecord*> MetadataCatalog::search(
+    std::span<const MetadataPredicate> predicates, std::optional<MediaType> modality,
+    std::optional<std::span<const std::uint64_t>> candidates) const {
     std::vector<PreparedPredicate> prepared;
     prepared.reserve(predicates.size());
     std::ranges::transform(predicates, std::back_inserter(prepared), prepare);
 
     std::vector<const MediaRecord*> results;
-    for (const auto& media : media_) {
+    const auto consider = [&](const MediaRecord& media) {
         if (media.is_deleted || (modality && media.media_type() != *modality)) {
-            continue;
+            return;
         }
         const auto& pokemon = *find_pokemon(media.pokemon_id);
         if (std::ranges::all_of(prepared, [&](const auto& predicate) { return matches(predicate, pokemon, media); })) {
             results.push_back(&media);
         }
+    };
+    if (candidates) {
+        for (const auto id : *candidates) {
+            if (const auto* media = find_media(id)) {
+                consider(*media);
+            }
+        }
+    } else {
+        for (const auto& media : media_) {
+            consider(media);
+        }
     }
     return results;
+}
+
+void MetadataCatalog::mark_deleted(std::uint64_t object_id) {
+    auto& media = media_.at(media_index_.at(object_id));
+    if (media.is_deleted) {
+        return;
+    }
+    media.is_deleted = true;
+    ++statistics_.deleted_objects;
+    auto& count = media.media_type() == MediaType::Image ? statistics_.images : statistics_.audio;
+    --count;
+    const auto type = find_pokemon(media.pokemon_id)->primary_type;
+    --statistics_.active_objects_by_primary_type.at(static_cast<std::size_t>(type));
 }
 
 } // namespace pokedb

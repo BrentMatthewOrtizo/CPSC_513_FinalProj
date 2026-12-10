@@ -57,8 +57,8 @@ Implementation must follow the approved technical documentation and development 
 | 8.7 | Embedding generation | feature/indexing-and-embeddings | Integrated |
 | 8.8 | Vector retrieval | feature/vector-search-and-parser | Integrated |
 | 8.9 | Query parser | feature/vector-search-and-parser | Integrated |
-| 8.10 | Query planner | feature/query-planner | Verified, pending review |
-| 8.11 | Query execution engine | feature/query-engine | Pending |
+| 8.10 | Query planner | feature/query-planner | Integrated |
+| 8.11 | Query execution engine | feature/query-engine | Verified, pending review |
 | 8.12 | Command-line interface | feature/cli | Pending |
 | 8.13 | Synthetic datasets | feature/synthetic-datasets | Pending |
 | 8.14 | Experimental evaluation | experiment/performance-evaluation | Pending |
@@ -121,10 +121,10 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 ## 8. Current Development Checkpoint
 
-**Latest integrated milestones:** 8.8 and 8.9 — Vector retrieval and query parser (PR #7, `2b1532c`).
+**Latest integrated milestone:** 8.10 — Query planner (PR #9, `0f65bf5`).
 
-**Current milestone:** 8.10 — Query planner verified on `feature/query-planner`, pending review.
+**Current milestone:** 8.11 — Query execution engine verified on `feature/query-engine`, pending review.
 
-**Subsequent milestone:** 8.11 — Query execution engine.
+**Subsequent milestone:** 8.12 — Command-line interface.
 
 Update this document whenever milestone progress, dependencies, or acceptance criteria change.
