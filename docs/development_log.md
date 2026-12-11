@@ -376,11 +376,18 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 - **Limitations** Results describe one WSL host. Candidate counts omit internal HNSW graph distance comparisons. B+ tree size is a leaf payload lower bound and RSS covers the entire process. GCC 13 emitted a Release `-Wmaybe-uninitialized` warning in the existing similarity reference code.
 - **Next step** Prepare the final deliverables in 8.15.
 
+### 2026-12-10 — 8.15 Submission Reproducibility
+
+- **Branch** `docs/final-deliverables`, based on `a1a9587`. Ready for author review.
+- **Documentation** Consolidated setup, dependency, query, and benchmark instructions in the README. Added a shell sample configuration and a representative query batch in `examples/`. Updated the architecture, methodology, and milestone checkpoint.
+- **Verification** Fresh Debug and Release builds passed on macOS ARM64 with cached C++ dependency sources. CTest passed 42 cases, `pip check` passed, and pytest passed 19 cases with 13 TorchVision deprecation warnings. The raw and processed Generation I snapshot, regenerated D1–D3 snapshots, and the representative query batch validated. A Release D0 smoke run passed. Replotting the four archived runs regenerated four figures and reproduced all 360 archived summary rows.
+- **Manual actions** Authors review the branch, record and verify the demo video, then submit the approved source with the report and demo.
+
 ## 3. Current Checkpoint
 
 **Latest integrated milestone:** 8.14 — Experimental evaluation (PR #13, `301b876`).
 
-**Next milestone:** 8.15 — Final deliverables.
+**Current milestone:** 8.15 — Final deliverables. Author review, recording, and submission are pending.
 
 ## 4. Development Entry Template
 
