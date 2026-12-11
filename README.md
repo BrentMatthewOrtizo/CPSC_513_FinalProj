@@ -65,12 +65,10 @@ PokéDB/
 
 ## Example Query
 
+Enter this query on one line at the `pokedb>` prompt.
+
 ```sql
-FIND IMAGE
-WHERE primary_type = 'fire'
-AND base_stat_total >= 450
-SIMILAR TO 'raw/images/6.png'
-LIMIT 5
+FIND IMAGE WHERE primary_type = 'fire' AND base_stat_total >= 450 SIMILAR TO 'raw/images/6.png' LIMIT 5
 ```
 
 ## Documentation

@@ -124,6 +124,8 @@ Internal storage and administrative attributes are not publicly queryable.
 
 ## 8. Example Queries
 
+Enter one complete command per line at the `pokedb>` prompt. These examples use the Generation I dataset.
+
 ### Point Lookup
 
 ```sql
@@ -133,53 +135,37 @@ GET 49
 ### Structured Metadata Retrieval
 
 ```sql
-FIND IMAGE
-WHERE primary_type = 'fire'
-AND base_stat_total >= 450
-LIMIT 10
+FIND IMAGE WHERE primary_type = 'fire' AND base_stat_total >= 450 LIMIT 10
 ```
 
 ### Pokémon Type Retrieval
 
 ```sql
-FIND IMAGE
-WHERE type CONTAINS 'flying'
+FIND IMAGE WHERE type CONTAINS 'flying'
 ```
 
 ### Image Similarity Search
 
 ```sql
-FIND IMAGE
-SIMILAR TO 'raw/images/25.png'
-LIMIT 5
-USING EXACT
+FIND IMAGE SIMILAR TO 'raw/images/25.png' LIMIT 5 USING EXACT
 ```
 
 ### Audio Similarity Search
 
 ```sql
-FIND AUDIO
-SIMILAR TO 'raw/audio/6.ogg'
-LIMIT 5
-USING ANN
+FIND AUDIO SIMILAR TO 'raw/audio/6.ogg' LIMIT 5 USING ANN
 ```
 
 ### Hybrid Retrieval
 
 ```sql
-FIND IMAGE
-WHERE primary_type = 'water'
-SIMILAR TO 'raw/images/7.png'
-LIMIT 5
-USING FILTER_FIRST
+FIND IMAGE WHERE primary_type = 'water' SIMILAR TO 'raw/images/7.png' LIMIT 5 USING FILTER_FIRST
 ```
 
 ### Execution Plan
 
 ```sql
-EXPLAIN FIND IMAGE
-WHERE base_stat_total >= 500
-USING INDEX
+EXPLAIN FIND IMAGE WHERE base_stat_total >= 500 USING INDEX
 ```
 
 ## 9. Query Policies
