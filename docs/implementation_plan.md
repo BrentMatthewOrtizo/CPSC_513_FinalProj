@@ -61,7 +61,7 @@ Implementation must follow the approved technical documentation and development 
 | 8.11 | Query execution engine | feature/query-engine | Integrated |
 | 8.12 | Command-line interface | feature/cli | Integrated |
 | 8.13 | Synthetic datasets | feature/synthetic-datasets | Integrated |
-| 8.14 | Experimental evaluation | experiment/performance-evaluation | Verified, pending review |
+| 8.14 | Experimental evaluation | experiment/performance-evaluation | Integrated |
 | 8.15 | Final deliverables | docs/final-deliverables | Pending |
 
 Branch names are recommendations. Larger milestones may be divided into smaller, independently reviewable changes.
@@ -121,10 +121,8 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 ## 8. Current Development Checkpoint
 
-**Latest integrated milestone:** 8.13 — Synthetic datasets (PR #12, `4c35112`).
+**Latest integrated milestone:** 8.14 — Experimental evaluation (PR #13, `301b876`).
 
-**Current milestone:** 8.14 — Experimental evaluation verified on `experiment/performance-evaluation`, pending review.
-
-**Subsequent milestone:** 8.15 — Final deliverables.
+**Next milestone:** 8.15 — Final deliverables.
 
 Update this document whenever milestone progress, dependencies, or acceptance criteria change.
