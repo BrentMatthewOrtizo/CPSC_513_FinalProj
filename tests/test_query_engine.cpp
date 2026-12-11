@@ -104,7 +104,7 @@ TEST_CASE("Engine resolves object IDs, media paths, and standalone vector files"
 
     for (const auto* query : {"FIND IMAGE SIMILAR TO 2", "FIND IMAGE SIMILAR TO 7",
                               "FIND IMAGE SIMILAR TO 999", "FIND IMAGE SIMILAR TO 'raw/Deleted.png'",
-                              "FIND IMAGE SIMILAR TO 'raw/reference.png'", "FIND AUDIO SIMILAR TO 'image.bin'",
+                              "FIND IMAGE SIMILAR TO 'raw/missing.png'", "FIND AUDIO SIMILAR TO 'image.bin'",
                               "FIND IMAGE SIMILAR TO 'wrong.bin'", "FIND IMAGE SIMILAR TO 'zero.bin'"}) {
         INFO(query);
         CHECK_THROWS_AS(execute(engine, query), std::invalid_argument);
