@@ -62,7 +62,7 @@ Implementation must follow the approved technical documentation and development 
 | 8.12 | Command-line interface | feature/cli | Integrated |
 | 8.13 | Synthetic datasets | feature/synthetic-datasets | Integrated |
 | 8.14 | Experimental evaluation | experiment/performance-evaluation | Integrated |
-| 8.15 | Final deliverables | docs/final-deliverables | Pending |
+| 8.15 | Final deliverables | docs/final-deliverables | In Progress |
 
 Branch names are recommendations. Larger milestones may be divided into smaller, independently reviewable changes.
 
@@ -123,6 +123,6 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 **Latest integrated milestone:** 8.14 — Experimental evaluation (PR #13, `301b876`).
 
-**Next milestone:** 8.15 — Final deliverables.
+**Current milestone:** 8.15 — Final deliverables. The expanded report and demonstration script are prepared. The README, sample configuration, and query batch are ready for author review. Recording, submission, and branch integration remain pending.
 
 Update this document whenever milestone progress, dependencies, or acceptance criteria change.

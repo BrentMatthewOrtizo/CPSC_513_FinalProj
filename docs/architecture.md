@@ -40,13 +40,12 @@ PokéDB separates persistent storage into three categories:
 - **Media:** Image and audio files stored in the local filesystem.
 - **Embeddings:** Modality-specific vectors stored in binary files.
 
-Metadata, embeddings, and indexes are maintained in memory during execution. Indexes are reconstructed at startup, while media payloads are accessed on demand.
+Metadata, embeddings, and indexes are maintained in memory during execution. Startup validates real media files and reconstructs indexes. Queries work from in-memory catalog records and vectors. A media record exposes the external file path for later access.
 
 ## 4. Indexing and Retrieval
 
-The system employs three primary retrieval mechanisms:
+Direct GET requests use the catalog’s object-ID hash map. Metadata scans and the in-memory B+ tree on `base_stat_total` provide structured access. Vector retrieval supports two search methods:
 
-- **B+ Tree:** Self-implemented traditional indexing for structured attributes.
 - **Exact Search:** Exhaustive vector comparison using cosine similarity and a bounded min-heap.
 - **Approximate Search:** HNSW indexing through hnswlib.
 
@@ -67,10 +66,8 @@ Hybrid queries support two strategies:
 
 The system includes benchmarking and correctness testing to evaluate retrieval latency, scalability, index construction costs, memory consumption, and retrieval accuracy.
 
-Experiments utilize both real Generation I Pokémon data and synthetic datasets of increasing sizes.
+The archived evaluation covers the 302-object Generation I snapshot and three synthetic datasets with 1,000, 10,000, and 100,000 media objects. See the [experimental methodology](experimental_methodology.md).
 
 ## 7. Design Scope
 
 PokéDB uses single-process, single-threaded, in-memory query execution with persistent local storage. Distributed processing, transaction management, and full SQL support are outside the initial project scope.
-
-This document describes the planned system architecture and will be updated throughout implementation.
