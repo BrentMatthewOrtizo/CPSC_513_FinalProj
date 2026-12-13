@@ -62,7 +62,7 @@ Implementation must follow the approved technical documentation and development 
 | 8.12 | Command-line interface | feature/cli | Integrated |
 | 8.13 | Synthetic datasets | feature/synthetic-datasets | Integrated |
 | 8.14 | Experimental evaluation | experiment/performance-evaluation | Integrated |
-| 8.15 | Final deliverables | docs/final-deliverables | In Progress |
+| 8.15 | Final deliverables | docs/submission-readiness | Implemented |
 
 Branch names are recommendations. Larger milestones may be divided into smaller, independently reviewable changes.
 
@@ -79,7 +79,7 @@ Independent milestones may be developed concurrently when their dependencies and
 | 8.1.5 | Configure and verify Python dependencies | Verified on macOS ARM64 and Linux ARM64/x86-64 |
 | 8.1.6 | Test C++ compilation and execution | Verified on macOS ARM64 and Linux x86-64 |
 | 8.1.7 | Verify Catch2 and CTest integration | Verified on macOS ARM64 and Linux x86-64 |
-| 8.1.8 | Finalize environment configuration and CI | Implemented |
+| 8.1.8 | Finalize environment configuration and CI | Integrated in PR #3 |
 
 Both CMake build presets and the Debug test preset are verified on ARM64 macOS. The CI shell steps passed in a local Ubuntu 24.04 x86-64 container. The development environment was merged in PR #3.
 
@@ -103,7 +103,7 @@ Each contributor must establish their own local development environment.
 | Command-line interface | Supported commands, query results, errors, and execution plans are accessible |
 | Synthetic datasets | Reproducible datasets of approved sizes can be generated and loaded |
 | Experimental evaluation | Required workloads are executed and actual measurements are retained |
-| Final deliverables | Technical report, demonstration, source code, and reproducibility instructions satisfy the project specification |
+| Final deliverables | The source includes build and run instructions, dependencies, a sample configuration, and reproducible queries. The 6–8 page PDF (excluding references) and playable demo video or accessible link accompany the source. |
 
 ## 7. Integration Requirements
 
@@ -121,8 +121,12 @@ Do not mark a milestone as integrated until its changes have been merged into ma
 
 ## 8. Current Development Checkpoint
 
-**Latest integrated milestone:** 8.14 — Experimental evaluation (PR #13, `301b876`).
+**8.15 — Final deliverables.** PR #16 (`0c183d8`) integrated the reproducibility instructions, [sample configuration](../examples/generation-i.conf.sh), and [query batch](../examples/generation-i.pokedb). The authors finalized the report and recorded the demo.
 
-**Current milestone:** 8.15 — Final deliverables. The expanded report and demonstration script are prepared. The README, sample configuration, and query batch are ready for author review. Recording, submission, and branch integration remain pending.
+**Remaining checks** before submission
+
+- Export the reviewed source from `main` after the final documentation merge.
+- Check the final PDF and play the recording. If using a link, verify that the grader can open it.
+- Confirm the package contains the source, report, and video or link, then submit it.
 
 Update this document whenever milestone progress, dependencies, or acceptance criteria change.

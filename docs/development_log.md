@@ -378,16 +378,19 @@ Entries should remain concise and distinguish implemented, verified, approved, a
 
 ### 2026-12-10 — 8.15 Submission Reproducibility
 
-- **Branch** `docs/final-deliverables`, based on `a1a9587`. Ready for author review.
+- **Branch** `docs/final-deliverables`, based on `a1a9587`. Integrated in PR #16 (`0c183d8`).
 - **Documentation** Consolidated setup, dependency, query, and benchmark instructions in the README. Added a shell sample configuration and a representative query batch in `examples/`. Updated the architecture, methodology, and milestone checkpoint.
 - **Verification** Fresh Debug and Release builds passed on macOS ARM64 with cached C++ dependency sources. CTest passed 42 cases, `pip check` passed, and pytest passed 19 cases with 13 TorchVision deprecation warnings. The raw and processed Generation I snapshot, regenerated D1–D3 snapshots, and the representative query batch validated. A Release D0 smoke run passed. Replotting the four archived runs regenerated four figures and reproduced all 360 archived summary rows.
-- **Manual actions** Authors review the branch, record and verify the demo video, then submit the approved source with the report and demo.
+
+### 2026-12-12 — 8.15 Final report and recorded demo
+
+- **Branch** `docs/submission-readiness` from `origin/main` at `0c183d8`.
+- **Deliverables** The authors finalized the technical report and recorded the demo. The report has eight pages through the conclusion and two pages of references. The README identifies the optional benchmark archive and its contents.
+- **Verification** Replayed the [representative queries](../examples/generation-i.pokedb) using the sample configuration on the Generation I snapshot. SCAN and INDEX returned the same five IDs. Exact and ANN audio results agreed, as did the two hybrid image rankings on this snapshot. EXPLAIN selected VECTOR_FIRST with a candidate upper bound of 151. All 15 files in the optional evidence ZIP passed the archive integrity check.
 
 ## 3. Current Checkpoint
 
-**Latest integrated milestone:** 8.14 — Experimental evaluation (PR #13, `301b876`).
-
-**Current milestone:** 8.15 — Final deliverables. Author review, recording, and submission are pending.
+**8.15 — Final deliverables.** The reproducibility materials are integrated in PR #16. The report and recording are ready for the [final packaging and playback checks](implementation_plan.md#8-current-development-checkpoint) before submission.
 
 ## 4. Development Entry Template
 

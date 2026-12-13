@@ -232,13 +232,17 @@ For the full evaluation, first generate and validate D1–D3 with the dataset co
 
 The archived D0–D3 runs used Ubuntu under WSL2. Use their source hashes and run metadata when comparing regenerated datasets, and report timings from your own host separately. The [experimental methodology](docs/experimental_methodology.md#11-benchmark-runner) defines the workloads and metrics.
 
+`PokéDB Benchmark Evidence - Optional.zip` contains the original D0–D3 samples, run metadata, environment details, D0 source hashes, `summary.csv`, and four plots. The ZIP is submitted separately as optional benchmark evidence.
+
 ## Continuous Integration
 
 The [Environment checks workflow](.github/workflows/environment.yml) runs one Ubuntu 24.04 job for pull requests targeting `main` and pushes to `main`. It builds the Debug preset, runs the executable and CTest, installs the Linux CPU wheels, and runs `pip check` and pytest. The smoke tests use generated inputs.
 
 ## Project Status
 
-The engine and experimental evaluation are integrated through milestone 8.14. Milestone 8.15 covers the report, demo, and reproducibility materials. See the [implementation plan](docs/implementation_plan.md#8-current-development-checkpoint) and [development log](docs/development_log.md#3-current-checkpoint) for verification and status.
+The engine and D0–D3 evaluation are complete. Milestone 8.15 includes the final technical report, the recorded demo, and the reproducibility materials merged in PR #16. The PDF and demo video or viewing link accompany the source archive.
+
+To replay the demo queries, follow [Reproduce Representative Queries](#reproduce-representative-queries). See the [implementation plan](docs/implementation_plan.md#8-current-development-checkpoint) and [development log](docs/development_log.md#3-current-checkpoint) for verification and status.
 
 ## Acknowledgments
 
